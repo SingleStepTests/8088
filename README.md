@@ -2,6 +2,10 @@
 
 This is a set of 8088 CPU tests produced by [Daniel Balsom](https://github.com/dbalsom) using the [ArduinoX86](https://github.com/dbalsom/arduinoX86) interface and test generator.
 
+
+## Check out the interactive [8088 CPU Test Explorer!](https://singlesteptests.github.io/8088/)
+<a href="./img/browser-screenshot-01.png"><img src="./img/browser-screenshot-01.png" alt="8088 CPU Test Explorer screenshot" width="66%"></a>
+
 ## Directory Index
 
 | Directory                                             | Description                                                                                             |
