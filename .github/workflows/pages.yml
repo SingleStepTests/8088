@@ -28,7 +28,7 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           python3 - <<'EOF'
-          import html, json, os, re, shutil
+          import base64, hashlib, html, json, os, re, shutil
 
           repo = os.environ["GITHUB_REPOSITORY"]
           sha = os.environ["GITHUB_SHA"]
@@ -119,10 +119,25 @@ jobs:
                   1,
               )
 
+          # Recompute SRI sha384 hashes from the actual deployed bytes so CRLF/LF checkout differences cannot break loading
+          def refresh_sri(match):
+              prefix, href, mid = match.group(1), match.group(2), match.group(3)
+              asset_path = os.path.join(site, href.lstrip("./"))
+              if not os.path.isfile(asset_path):
+                  raise FileNotFoundError(f"Missing SRI asset: {href}")
+              digest = base64.b64encode(hashlib.sha384(open(asset_path, "rb").read()).digest()).decode("ascii")
+              return f'{prefix}{href}{mid}integrity="sha384-{digest}"'
+
+          page, sri_count = re.subn(
+              r'(<link\b[^>]*\bhref=")([^"]+)("[^>]*?)\bintegrity="sha384-[^"]+"',
+              refresh_sri,
+              page,
+          )
+
           with open(index_path, "w", encoding="utf-8", newline="\n") as f:
               f.write(page)
 
-          print(f"Assembled {site} with base_url={config['base_url']}, site_url={site_url}, and {len(config.get('documents', []))} docs")
+          print(f"Assembled {site} with base_url={config['base_url']}, site_url={site_url}, {len(config.get('documents', []))} docs, and {sri_count} SRI hashes refreshed")
           EOF
 
       - uses: actions/upload-pages-artifact@v3
