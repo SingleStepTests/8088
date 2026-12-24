@@ -1,0 +1,4 @@
+*.gz binary
+*.csv text eol=lf
+*.md text eol=lf
+*.html text eol=lf

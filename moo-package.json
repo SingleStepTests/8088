@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "title": "8088 V3 test suites",
+  "cpu": "8088",
+  "repository": "https://github.com/SingleStepTests/8088",
+  "suites": [
+    {
+      "path": "v3/full",
+      "title": "V3 Full",
+      "description": "Complete 8088 V3 test corpus: core, TIN, WAIT, supplemental, and undefined."
+    },
+    {
+      "path": "v3/acid88",
+      "title": "Acid88",
+      "description": "Captures of reenigne's 623 Acid88 timing tests on a D8088-2."
+    },
+    {
+      "path": "v3/8088mph",
+      "title": "8088 MPH",
+      "description": "The 8088 MPH CPU test with IBM XT refresh timing and the timed body alone without wait states."
+    }
+  ],
+  "documents": [
+    {
+      "file": "README.md",
+      "title": "8088 Test Suite Overview"
+    },
+    {
+      "file": "v3/README.md",
+      "title": "8088 V3 Overview"
+    },
+    {
+      "file": "v3/acid88/README.md",
+      "title": "Acid88"
+    },
+    {
+      "file": "v3/8088mph/README.md",
+      "title": "8088 MPH"
+    },
+    {
+      "glob": "docs/*.md",
+      "exclude": ["docs/json_format.md"]
+    },
+    "v3/full/*/README.md",
+    "CHANGELOG.md"
+  ]
+}

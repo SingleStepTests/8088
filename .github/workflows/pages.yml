@@ -1,0 +1,140 @@
+name: Deploy MOO Test Explorer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble Pages site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'EOF'
+          import html, json, os, re, shutil
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          owner, repo_name = repo.split("/", 1)
+          site = "_site"
+
+          if os.path.exists(site):
+              shutil.rmtree(site)
+          shutil.copytree("explorer", site)
+
+          with open(os.path.join(site, ".nojekyll"), "w", encoding="utf-8"):
+              pass
+
+          config_path = os.path.join(site, "explorer.json")
+          with open(config_path, "r", encoding="utf-8") as f:
+              config = json.load(f)
+
+          config["base_url"] = f"https://raw.githubusercontent.com/{repo}/{sha}/"
+          config.setdefault("repository", f"https://github.com/{repo}")
+
+          for doc in config.get("documents", []):
+              src = doc["source"]
+              if not os.path.isfile(src):
+                  raise FileNotFoundError(f"Missing document source: {src}")
+              dst = os.path.join(site, doc["file"])
+              os.makedirs(os.path.dirname(dst), exist_ok=True)
+              shutil.copy2(src, dst)
+
+          with open(config_path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(config, f, indent=2)
+              f.write("\n")
+
+          # Stamp absolute Open Graph, Twitter Card, and canonical URLs into index.html
+          with open(os.path.join(site, "data", "index.json"), "r", encoding="utf-8") as f:
+              idx = json.load(f)
+          file_count = len(idx.get("files", []))
+          test_count = sum(item.get("tests") or 0 for item in idx.get("files", []))
+
+          site_url = (os.environ.get("SITE_URL") or f"https://{owner}.github.io/{repo_name}").rstrip("/") + "/"
+          suite_title = config.get("title", "MOO Test Explorer")
+          cpu = config.get("cpu", "x86")
+          page_title = f"{suite_title} | MOO Test Explorer"
+          description = (
+              f"Interactive cycle-accurate {cpu} hardware test explorer: "
+              f"{file_count:,} files and {test_count:,} captured tests with bus cycles, "
+              f"WaveDrom waveforms, and ISA/ModR/M references."
+          )
+          image_url = f"{site_url}assets/social-preview.png"
+          image_alt = f"{suite_title}: cycle-accurate {cpu} bus traces and WaveDrom waveforms"
+
+          esc = lambda s: html.escape(s, quote=True)
+          index_path = os.path.join(site, "index.html")
+          with open(index_path, "r", encoding="utf-8") as f:
+              page = f.read()
+
+          def replace_meta(doc_html, attr, key, value):
+              pattern = rf'(<meta\s+{attr}="{re.escape(key)}"\s+content=")[^"]*(")'
+              if re.search(pattern, doc_html):
+                  return re.sub(pattern, rf'\g<1>{esc(value)}\g<2>', doc_html, count=1)
+              raise ValueError(f"Missing <meta {attr}=\"{key}\"> in index.html")
+
+          page = re.sub(r'<title>.*?</title>', f'<title>{esc(page_title)}</title>', page, count=1, flags=re.S)
+          page = replace_meta(page, "name", "description", description)
+          page = replace_meta(page, "property", "og:title", page_title)
+          page = replace_meta(page, "property", "og:description", description)
+          page = replace_meta(page, "property", "og:image", image_url)
+          page = replace_meta(page, "property", "og:image:alt", image_alt)
+          page = replace_meta(page, "name", "twitter:title", page_title)
+          page = replace_meta(page, "name", "twitter:description", description)
+          page = replace_meta(page, "name", "twitter:image", image_url)
+          page = replace_meta(page, "name", "twitter:image:alt", image_alt)
+
+          if re.search(r'<link\s+rel="canonical"\s+href="[^"]*">', page):
+              page = re.sub(r'(<link\s+rel="canonical"\s+href=")[^"]*(")', rf'\g<1>{esc(site_url)}\g<2>', page, count=1)
+          else:
+              page = page.replace(
+                  '<meta property="og:type" content="website">',
+                  f'<link rel="canonical" href="{esc(site_url)}">\n  <meta property="og:type" content="website">',
+                  1,
+              )
+
+          if re.search(r'<meta\s+property="og:url"\s+content="[^"]*">', page):
+              page = re.sub(r'(<meta\s+property="og:url"\s+content=")[^"]*(")', rf'\g<1>{esc(site_url)}\g<2>', page, count=1)
+          else:
+              page = page.replace(
+                  '<meta property="og:type" content="website">',
+                  f'<meta property="og:type" content="website">\n  <meta property="og:url" content="{esc(site_url)}">',
+                  1,
+              )
+
+          with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+              f.write(page)
+
+          print(f"Assembled {site} with base_url={config['base_url']}, site_url={site_url}, and {len(config.get('documents', []))} docs")
+          EOF
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

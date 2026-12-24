@@ -1,26 +1,34 @@
-# JSON Utility scripts
+# 8088 test utilities
 
-These are some miscellaneous Python utilities for working with JSON test suites.
+Run the examples from the repository root.
 
-- addhash.py 
-    - This utility will add a SHA1 hash to each test in a test collection. This provides a unique identifier for a test, which is often useful.
-- extract.py
-    - This utility will find and extract a specific test either by a hash created by the addhash utility, or its numeric index.
-- remove.py
-    - This utility will find and remove a specific test either by a hash created by the addhash utility, or its numeric index.
-- subset.py
-    - This utility will create a subset of larger test.
-- checkdups.py
-    - This utility will check a test suite for duplicate tests.
-- diff_flags.py
-    - This utility will report flag changes observed in a test file.
-- diff_flags_dir.py
-    - This utility will report flag changes observed in all test files within a directory.
-- condense.py 
-    - This utility will pretty-print a JSON test file in a condensed format.
-- convert_binary.py
-    - This utility will convert tests in JSON format to binary MOO format.
-- viewer.py
-    - A simple example of showing a JSON test in a more easily readable format, with a table of cycle states, and values in hexadecimal.
-- moo_parser.c
-    - C example code for parasing the MOO binary test format.
+## MOO files
+
+The [C99 reader and example program](https://github.com/dbalsom/moo/tree/main/c) in the MOO repository support both V2 and V3. Build `mootest` with zlib to read the archives directly. Use `-index=N` to select one test by its zero-based index or `-limit=N` to print the first N tests.
+
+```sh
+mootest -index=0 v2_binary/FA.MOO.gz
+mootest -index=573 v3/acid88/acid88.MOO.gz
+```
+
+For conversion between JSON and MOO, use `json2moo.py` and `moo2json.py` from the [MOO repository](https://github.com/dbalsom/moo/tree/main/python).
+
+## Compression
+
+These scripts process the files directly inside the directory you supply. [`compress.py`](compress.py) skips `metadata.json`, `README.md` and `.gz` files. It keeps the original files and skips existing archives by default.
+
+| Command                                           | Behavior                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `python tools/compress.py DIR`                    | Create missing gzip archives.                                                        |
+| `python tools/compress.py DIR --force`            | Also replace existing archives after compression succeeds.                           |
+| `python tools/compress.py DIR --remove`           | Delete originals only for archives created on this run. Skipped files stay in place. |
+| `python tools/compress.py DIR --force --remove`   | Replace existing archives and remove each successfully compressed original.          |
+| [`python tools/decompress.py DIR`](decompress.py) | Expand gzip files alongside the archives, replacing existing uncompressed files.     |
+
+## JSON files
+
+The [legacy JSON utilities](json/README.md) work with the V2 JSON test suites. To display a test directly from its archive, run
+
+```sh
+python tools/json/simple_viewer.py --file v2/FA.json.gz --index 0
+```

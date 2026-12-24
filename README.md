@@ -1,249 +1,320 @@
-## 8088 V2
+# 8088 V3
 
-This is a set of 8088 CPU tests produced by Daniel Balsom using the [Arduino8088](https://github.com/dbalsom/arduino_8088) interface and the [MartyPC](https://github.com/dbalsom/martypc) emulator.
+This is a set of 8088 CPU tests produced by [Daniel Balsom](https://github.com/dbalsom) using the [ArduinoX86](https://github.com/dbalsom/arduinoX86) interface and test generator.
 
-### Current version: 2.0.1
+## Directory Index
 
- - The ```v2``` directory contains the current version of the 8088 test suite.
- - The ```v2_binary``` directory contains the the test suite in a binary format, MOO, gzipped.
- - The ```v2_undefined``` directory contains a set of test for certain undefined instruction forms that are tricky and less useful to emulate.
+| Directory                                             | Description                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [v2](./v2/)                                           | Version 2.0.1 of the 8088 test suite in JSON format.                                                    |
+| [v2_binary](./v2_binary/)                             | Version 2.0.1 of the 8088 test suite in binary MOO 1.0 format.                                          |
+| [v3/full/core](./v3/full/core/)                       | Version 3 of the main test suite in binary MOO 1.2 format.                                              |
+| [v3/full/tin_cycle](./v3/full/tin_cycle/)             | A test suite for cycle-accurate emulators that exercises the trap flag and the INTR and NMI pins.       |
+| [v3/full/tin_instruction](./v3/full/tin_instruction/) | A test suite for instruction-accurate emulators that exercises the trap flag and the INTR and NMI pins. |
+| [v3/full/tin_rep_prefix](./v3/full/tin_rep_prefix/)   | A test suite that exercises various REP-prefixed string instructions.                                   |
+| [v3/full/tin_halt_tf](./v3/full/tin_halt_tf/)         | HLT pairs with initial or POPF-loaded TF.                                                               |
+| [v3/full/wait](./v3/full/wait/)                       | WAIT with scheduled TEST, TF, INTR and NMI coverage.                                                    |
+| [v3/full/supplemental](./v3/full/supplemental/)       | ADD followed by DAS, plus shifts and rotates with large CL values.                                      |
+| [v3/full/undefined](./v3/full/undefined/)             | Reserved ModR/M fields, undefined operands and timed inputs.                                            |
+| [v3/minimal](./v3/minimal/)                           | Selected tests from all six groups under v3, in 8086 minimal order.                                     |
+| [v3/minimal/undefined](./v3/minimal/undefined/)       | Selected undefined encodings and timed inputs, in 8086 minimal order.                                   |
+| [v3/acid88](./v3/acid88/README.md)                    | Captures of reenigne's 623 Acid88 timing tests on a D8088-2.                                            |
+| [v3/8088mph](./v3/8088mph/README.md)                  | The 8088 MPH CPU test with IBM XT refresh timing and the timed body alone without wait states.          |
 
-### Changes from 8088 Test Suite V1
+## Current version: 3.1
 
-V2 introduces a few changes to the test format and conventions.
+> [!NOTE]
+> The v1 test suite was forcibly purged from Git history to reduce the disk space required for a fresh checkout. Deleting the files alone would have left the old tests in every full clone. Before adding v3, the rewrite reduced a fresh clone with its working tree from **3.88 GiB to 2.42 GiB**, saving **1.46 GiB (37.6%)**.
+>
+> The v1 suite has been preserved as a binary release if you still wish to download it.
 
- - The address column in the 'cycles' array now represents the state of the address/data bus per-cycle. It is up to you to latch the address on ALE if you wish.
-   Having the cycle-accurate output of the bus lines enables more accurate emulation verification.
- - The values for 'ram' are no longer sorted by address; but should appear in the order in which they were accessed.
- - The final state only includes memory and register values that have changed. The entire flags register is included if any flag has changed.
- - Half of the instructions execute from a full instruction prefetch queue. See "Using The Tests" for more information on how to handle this.
- - The model of CPU used to generate the tests was changed to an NMOS 8088, enabled by improvements to the Arduino8088's performance.
- - More instructions have been exempted from receiving segment override prefixes when it is clear they cannot possibly have an effect.
- - Undefined flag state is now correctly captured from the physical CPU.
+## Differences from V2
 
-### About the Tests
+- **File format.** V3 is encoded as MOO 1.2. No external metadata is required; read the flag mask from each test's `FINA/RMSK` chunk.
+- **Coverage.** V3 significantly improves test coverage, adding tests for `LOCK`, `HLT`, `WAIT` and dedicated tests for traps, hardware interrupts and interrupted string instructions.
 
-These tests are produced with an AMD D8088 (8441DMA) CPU dated 1982, running in Maximum Mode. Bus signals are provided via i8288 emulation.
+## Test Suite Statistics
 
-10,000 tests are provided per opcode, with the following exceptions:
+Each row counts the test files in that directory, the number of tests represented, and the total number of CPU cycles represented.
 
-- String instructions are limited to 2,000 tests due to their large size, even when masking CX to 7 bits.
-- Shift and rotate instructions that use CL (D2, D3) are limited to 5,000 tests again due to size constraints, even when masking CL to 6 bits.
-- INC and DEC instructions with fixed register operands (40-4F) are limited to 1,000 tests as they are trivial.
-- Flag instructions (F5,F8-FD) are limited to 1,000 tests as they are trivial.
+| Directory                                             | Test files |         Tests |          Cycles |
+| ----------------------------------------------------- | ---------: | ------------: | --------------: |
+| [v2](./v2/)                                           |        323 |     3,007,000 |      84,150,872 |
+| [v2_binary](./v2_binary/)                             |        323 |     3,007,000 |      84,150,872 |
+| [v3/full/core](./v3/full/core/)                       |        317 |     1,356,116 |      45,832,604 |
+| [v3/full/tin_cycle](./v3/full/tin_cycle/)             |        318 |       339,091 |      42,036,816 |
+| [v3/full/tin_instruction](./v3/full/tin_instruction/) |        317 |       333,275 |      40,923,593 |
+| [v3/full/tin_rep_prefix](./v3/full/tin_rep_prefix/)   |         10 |         6,200 |         709,416 |
+| [v3/full/tin_halt_tf](./v3/full/tin_halt_tf/)         |          1 |           192 |          26,678 |
+| [v3/full/wait](./v3/full/wait/)                       |          1 |         5,672 |         544,528 |
+| [v3/full/supplemental](./v3/full/supplemental/)       |         17 |         6,400 |       1,488,384 |
+| [v3/full/undefined](./v3/full/undefined/)             |         26 |        30,350 |       1,309,269 |
+| [v3/minimal](./v3/minimal/)                           |        964 |        29,155 |       3,005,209 |
+| [v3/minimal/undefined](./v3/minimal/undefined/)       |         26 |         1,058 |          59,160 |
+| [v3/acid88](./v3/acid88/)                             |          1 |           623 |         151,988 |
+| [v3/8088mph](./v3/8088mph/)                           |          2 |             2 |          13,053 |
+| **Total**                                             |  **2,646** | **8,122,134** | **304,402,442** |
 
-All tests assume a full 1MB of RAM is mapped to the processor and writable. Bear in mind that on the 8088, the address space wraps around at FFFFF.
+## About the Tests
 
-No wait states are incurred during any of the tests. The interrupt and trap flags are not exercised. 
+### V2
 
-This test set exercises the 8088's processor instruction queue. Half of provided instructions will execute from a full instruction queue.
+> [!NOTE]
+> V2 is now deprecated. The original [v2 README](./v2/README.md) is preserved for your reference. It describes the earlier tests, their JSON format and the cycle traces.
 
-### Using the Tests
+The v2 tests were captured on an `AMD D8088 (8441DMA)` running in *maximum mode*, with an emulated 8288 bus controller. They use the [Arduino8088](https://github.com/dbalsom/arduino_8088) interface and the [MartyPC](https://github.com/dbalsom/martypc) emulator. Half of the v2 tests start with a full prefetch queue.
 
-The simplest way to run each test is to override your emulated CPU's normal reset vector (FFFF:0000) to the CS:IP of the test's initial state, then reset the CPU. 
+### V3
 
-#### Non-Prefetched Tests
+> [!NOTE]
+> The 8088 V3 suite is the sister suite of the [8086 V2 suite](https://github.com/singleStepTests/8086/). The 8086 V2 suite test inputs were replayed on an 8088 to create this suite; therefore tests across both suites are directly comparable. No architectural differences in register values or flags exist between the two suites in the core tests. Differences in instruction execution time cause various differences in handler execution when starting from identical initial states in interrupt-enabled tests. The two suites share relative filenames and zero-based test numbers.
 
-- If the initial queue state is empty, the instruction is not prefetched. Once the reset procedure completes, the instruction should begin normally by being fetched after the reset routine has completed.
+The tests in `v3/full` and `v3/minimal` are produced with an `AMD D8088 (8441DMA)` CPU, running in *maximum mode*, using an [ArduinoX86](https://github.com/dbalsom/arduinox86) **8088 Shield V1.1**. Bus signals are provided via an `OKI M82C88` bus controller.
 
-#### Prefetched Tests
+Each test records an execution sequence consisting of one or more instructions. The test records the initial and final registers, memory and instruction queue, together with per-clock bus activity. 
 
-- If the test specifies an initial queue state, the provided initial queue contents should be set after the CPU reset routine flushes the instruction queue. This should trigger your emulator to suspend prefetching since the queue is full. In my emulator, I provide the CPU with a vector of bytes to install in the queue before I call ```cpu.reset()```. You could also pass your reset method a vector of bytes to install.
+All tests assume a writable **1 MiB address space**, with physical addresses wrapping at `0xFFFFF`.
 
-- You will need to add the length of the queue contents to your PC register (or adjust the reset vector IP) so that fetching begins at the correct address. 
+This test suite exercises the 8088's **prefetch queue**. Some instructions execute from a full queue.
 
-- Once you read the first instruction byte out of the queue to begin test execution, prefetching should be resumed since there is now room in the queue. It takes two cycles to begin a fetch after reading from a full queue, therefore tests that specify an initial queue state will start with two 'Ti' cycle states.
+The randomized tests start with the register and memory inputs from the corresponding [8086 V2 suite](https://github.com/singleStepTests/8086/). The generator favors register values near the ends of the range and occasionally injects interesting bit patterns such as `0x0000` and `0xFFFF`. The 8088 captures include any additional memory bytes the processor read on its own bus.
 
-- If you're not interested in per-cycle validation, you can ignore the queue fields entirely.
+> [!NOTE]
+> The [SingleStepTests](https://github.com/SingleStepTests) organization name reflects the original design intent that each test represents a *single* instruction execution. However, x86 CPU quirks can make testing all behavior with a single instruction intractable. Therefore, some tests in this repository may contain multiple instructions that execute sequentially.
 
-### Why Are Instructions Longer Than Expected?
+### Accuracy
 
-Instruction cycles begin from the cycle in which the CPU's queue status lines indicate that an instruction "First Byte" has been fetched - this may be an optional instruction prefix, in which case there will be multiple First Byte statuses until the first byte that is a non-prefixed opcode byte is read. If the test is starting from an empty prefetch queue, the final opcode byte and any modrm or displacement must be read from the bus before instruction execution can begin.
+The tests are derived directly from hardware, using CPU control hardware and software that is now quite mature. Errors in the test suites are usually caused by test generator bugs or electrical capture issues. Each test in the corpus is replayed against the CPU after generation to ensure that the test is reproducible. This eliminates many issues.
 
-Instructions cycles end when the queue status lines indicate that the first byte of the next instruction has been read from the queue. If the instruction started fully prefetched and the next instruction byte was present in the queue at the end of the instruction, the instruction cycles should reflect the documented "best case" instruction timings. If the queue was empty at the end of execution, the extra cycles spent fetching the next instruction byte may lengthen the instruction from documented timings. There is no indication from the CPU when an instruction ends - only when a new one begins.
+All **1,356,116 core tests** agreed with the 8086 on final registers, memory and recorded exceptions. The same tests took 45,832,604 clocks on the 8088 and 42,555,478 on the 8086. In the interrupt and `WAIT` tests, a difference in timing can change which interrupt the CPU services or the return address it saves. See [Comparing the 8088 and 8086](#comparing-the-8088-and-8086) and the [per-test differences](./v3/full/differences.csv).
 
-### Segment Override Prefixes
+In the event that a problematic test is discovered within the test corpus, the hexadecimal string of the faulty test's `hash` key will be added to a [revocation list](v3/revocation_list.txt), one hash per line.
 
-Random segment override prefixes have been prepended to a percentage of instructions, even if they may not do anything. This isn't completely useless - a few bugs have been found where segment overrides had an effect when they should not have.
+You are encouraged to [open an issue](https://github.com/SingleStepTests/8088/issues/new) for any suspect tests you may encounter, or if you simply have a question. Please include the filename, test index and SHA-1 hash when reporting an issue with any test.
 
-### String Prefixes
+### Comparing the 8088 and 8086
 
-String instructions may be randomly prepended by a REP, REPE, REPNE instruction prefix. In this event, CX is masked to 7 bits to produce reasonably sized tests (A string instruction with CX==65535 would be over a million cycles in execution). 
+The main `v3/full` profiles come from [8086 V2](https://github.com/SingleStepTests/8086/tree/main/v2/full) and share relative paths and zero-based test numbers. Across those profiles, **23,539 tests** differ from the 8086 in final registers, memory, exception vector, or stacked `FLAGS` address (excluding differences in timing or queue length alone).
 
-### Instruction Prefetching
+| Suite | Differences from 8086 | Notes |
+| --- | ---: | --- |
+| `core` | 0 | All 1,356,116 tests agree (45,832,604 clocks on 8088 vs. 42,555,478 on 8086). |
+| `tin_instruction` | 0 | All 333,275 tests agree. In [v3/full/tin_instruction/FA.MOO.gz](./v3/full/tin_instruction/FA.MOO.gz), test 4, both CPUs take NMI right after `CLI` and push return IP `5F38h`. |
+| `tin_rep_prefix` | 0 | All 6,200 interrupted `REP` prefix tests agree. |
+| `tin_cycle` | 23,516 | With identical clock-indexed inputs, execution-time differences can change which interrupt fires before the capture ends (10,500 took vector 2/NMI on 8086 vs. vector 1/trap on 8088; 113 went the other way). |
+| `tin_halt_tf` | 13 | Differences in `HLT` pair interrupt timing. |
+| `wait` | 10 | In [v3/full/wait/9B.MOO.gz](./v3/full/wait/9B.MOO.gz), four tests switched from vector 2 to vector 1 and six kept the vector with a different stack frame. |
 
-All bytes fetched after the initial instruction bytes are set to 0x90 (144) (NOP). Therefore, the queue contents at the end of all tests will contain only NOPs, with a maximum of 3 (since one has been read out).
+See [v3/full/differences.csv](./v3/full/differences.csv) for both test hashes, recorded vectors, clock counts, and affected registers.
 
-### Test Format
+### v3/full/core
 
-The 8086 test suite comes in two formats, JSON and a simple chunked binary format I call `MOO` (Machine Opcode Operation).
-If your language of choice lacks great options for parsing JSON (such as C) you may prefer the binary format tests.
+The main test corpus of the v3 suite. The interrupt and trap flags are not exercised. The suite covers all defined opcodes and instruction forms except `HLT` and `WAIT`.
 
-You can find more information about the binary format in README.md in the /v2_binary directory. There is also an example MOO parser in C under the /tools directory.
+### v3/full/tin_cycle
 
-Information on the JSON format proceeds below.
+A **TIN** (**T**rap, **I**nterrupt, **N**MI) test suite exercises the Trap Flag along with the `INTR` and `NMI` pins.
 
-Sample test:
-```json
-{
-    "name": "add byte [ss:bp+di-64h], cl",
-    "bytes": [0, 75, 156],
-    "initial": {
-        "regs": {
-            "ax": 21153,
-            "bx": 59172,
-            "cx": 33224,
-            "dx": 61687,
-            "cs": 12781,
-            "ss": 7427,
-            "ds": 600,
-            "es": 52419,
-            "sp": 49014,
-            "bp": 9736,
-            "si": 52001,
-            "di": 10025,
-            "ip": 694,
-            "flags": 62546
-        },
-        "ram": [
-            [205190, 0],
-            [205191, 75],
-            [205192, 156],
-            [205193, 144],
-            [138493, 20]
-        ],
-        "queue": [0, 75, 156, 144]
-    },
-    "final": {
-        "regs": {
-            "ip": 697,
-            "flags": 62594
-        },
-        "ram": [
-            [138493, 220]
-        ],
-        "queue": [144, 144, 144]
-    },
-    "cycles": [
-        [0, 62369, "--", "---", "---", 0, 0, "PASV", "Ti", "F", 0],
-        [0, 62369, "--", "---", "---", 0, 0, "PASV", "Ti", "S", 75],
-        [1, 205194, "--", "---", "---", 0, 0, "CODE", "T1", "-", 0],
-        [0, 139658, "CS", "R--", "---", 0, 0, "CODE", "T2", "-", 0],
-        [0, 139664, "CS", "R--", "---", 0, 144, "PASV", "T3", "-", 0],
-        [0, 139664, "CS", "---", "---", 0, 0, "PASV", "T4", "-", 0],
-        [1, 205195, "--", "---", "---", 0, 0, "CODE", "T1", "-", 0],
-        [0, 139659, "CS", "R--", "---", 0, 0, "CODE", "T2", "S", 156],
-        [0, 139664, "CS", "R--", "---", 0, 144, "PASV", "T3", "-", 0],
-        [0, 139664, "CS", "---", "---", 0, 0, "PASV", "T4", "-", 0],
-        [1, 205196, "--", "---", "---", 0, 0, "CODE", "T1", "-", 0],
-        [0, 139660, "CS", "R--", "---", 0, 0, "CODE", "T2", "-", 0],
-        [0, 139664, "CS", "R--", "---", 0, 144, "PASV", "T3", "-", 0],
-        [0, 139664, "CS", "---", "---", 0, 0, "PASV", "T4", "-", 0],
-        [1, 138493, "--", "---", "---", 0, 0, "MEMR", "T1", "-", 0],
-        [0, 72957, "SS", "R--", "---", 0, 0, "MEMR", "T2", "-", 0],
-        [0, 72724, "SS", "R--", "---", 0, 20, "PASV", "T3", "-", 0],
-        [0, 72724, "SS", "---", "---", 0, 0, "PASV", "T4", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [0, 72724, "--", "---", "---", 0, 0, "PASV", "Ti", "-", 0],
-        [1, 138493, "--", "---", "---", 0, 0, "MEMW", "T1", "-", 0],
-        [0, 72924, "SS", "-A-", "---", 0, 0, "MEMW", "T2", "-", 0],
-        [0, 72924, "SS", "-AW", "---", 0, 220, "PASV", "T3", "-", 0]
-    ],
-    "hash": "1cef51a56be51f883826f6611a489dfbc35dfdf3",
-    "idx": 0
-},
-```
-- `name`: A user-readable disassembly of the instruction.
-- `bytes`: The raw bytes that make up the instruction.
-- `initial`: The register, memory and instruction queue state before instruction execution.
-- `final`: Changes to registers and memory, and the state of the instruction queue after instruction execution.
-    - Registers and memory locations that are unchanged from the initial state are not included in the final state.
-    - The entire value of `flags` is provided if any flag has changed.
-- `hash`: A SHA1 hash of the test JSON. It should uniquely identify any test in the suite.
-- `idx`: The numerical index of the test within the test file.
+In the `tin_cycle` test suite, these signals may assert between the first queue read of the instruction under test and the terminating queue read. Directed NMI cases can assert during prefix processing, before the target opcode is consumed. Replay the recorded CYCL input levels, including those early assertions.
 
-### Cycle Format
+### v3/full/tin_instruction
 
-If you are not interested in writing a cycle-accurate emulator, you can ignore this section.
+In `tin_instruction`, assert the requested `INTR` and `NMI` inputs one clock before the first guest queue read. See [instruction-entry timing](#instruction-entry-timing).
 
-The `cycles` list contains sub lists, each corresponding to a single CPU cycle. Each contains several fields. From left to right, the cycle fields are:  
+### v3/full/tin_rep_prefix
 
- - Pin bitfield
- - Multiplexed bus
- - Segment status
- - Memory status
- - IO status
- - BHE (Byte high enable) status
- - Data bus
- - Bus status
- - T-state
- - Queue operation status
- - Queue byte read
+These tests exercise a variety of prefix combinations with REP-prefixed string instructions. The 8088 has a bug when resuming interrupted string instructions, in that it only accounts for a single prefix when adjusting IP to resume the interrupted instruction. These tests are designed to ensure 8088-accurate modeling of this bug. If you've designed your 8088 emulator to not have this bug, you can skip these tests.
 
-The first column is a bitfield representing certain chip pin states. 
+### v3/full/wait
 
- - Bit #0 of this field represents the ALE (Address Latch Enable) pin output, which in Maximum Mode is output by the i8288. This signal is asserted on T1 to instruct the PC's address latches to store the current address. This is necessary since the address and data lines of the 8088 are multiplexed, and a full, valid address is only on the bus while ALE is asserted. Thus the second column represents the value of the address latch, and not the address bus itself (which may not be valid in a given cycle).
- - Bit #1 of this field represents the INTR pin input. This is not currently exercised, but may be in future test releases.
- - Bit #2 of this field represents the NMI pin input. This is not currently exercised, but may be in future test releases.
+This directory contains a single test file with 5,672 tests for `WAIT` (`9Bh`). See [Testing WAIT on the 8088](docs/wait.md).
 
-The Multiplexed bus value is the 20-bit value representing the entire bus read directly from the CPU each cycle. It contains a valid address only when ALE is asserted on T1.
+### v3/full/tin_halt_tf
 
-The segment status indicates which segment is in use to calculate addresses by the CPU, using segment-offset addressing. This field represents the S3 and S4 status lines of the 8088.
+The [192 HLT pairs](./v3/full/tin_halt_tf/F4.MOO.gz) put `POPF`, `POP SS`, `MOV SS,AX` or `NOP` immediately before `HLT`. Each pair has 48 cases. Run each pair without resetting the CPU between instructions. An interrupt can occur before the CPU reads `HLT`.
 
-The memory status field represents outputs of the attached i8288 Bus Controller. From left to right, this field will contain RAW or ---.  R represents the MRDC status line, A represents the AMWC status line, and W represents the MWTC status line. These status lines are active-low. A memory read will occur on T3 or the last Tw t-state when MRDC is active. A memory write will occur on T3 or the last Tw t-state when AMWC is active. At this point, the value of the data bus field will be valid and will represent the byte read or written.
+### v3/full/supplemental
 
-The IO status field represents outputs of the attached i8288 Bus Controller. From left to right, this field will contain RAW or ---.  R represents the IORC status line. A represents the AIOWC status line. W represents the IOWC status line. These status lines are active-low. An IO read will occur on T3 or the last Tw t-state when IORC is active. An IO write will occur on T3 or the last Tw t-state when AIOWC is active. At this point, the value of the data bus field will be valid and will represent the byte read or written.
+The [supplemental tests](./v3/full/supplemental/README.md) run `ADD AX,AX` immediately before `DAS` and exercise `D2` and `D3` shifts and rotates with `CL` set to 64, 128 or 255.
 
-The BHE status pin on the 8086 indicates whether the upper byte of the data bus is driven. This pin does not exist on the 8088, but is provided in the test format for compatibility with the [8086 Test Suite](https://github.com/SingleStepTests/8086).
+### v3/full/undefined
 
-The data bus indicates the value of the last 8 bits of the multiplexed bus. It is typically only valid on T3. 
+The [undefined tests](./v3/full/undefined/README.md) cover reserved ModR/M fields, register forms of `LEA`, `LES`, `LDS` and far transfers, and `FE /2` through `/7`. Run the setup instruction whenever it appears in `BYTS`. The [comparison](./v3/full/undefined/differences.csv) lists each result that differs from the 8086.
 
-The bus status lines indicate the type of bus m-cycle currently in operation. Either INTA, IOR, IOW, MEMR, MEMW, HALT, CODE, or PASV.  These states represent the S0-S2 status lines of the 8088.
+### v3/acid88
 
-The T-state is the current T-state of the CPU. Since this state is not exposed by the CPU, it is calculated based on bus activity.
+The [Acid88 tests](./v3/acid88/README.md) were captured separately on a `D8088-2`. Each case begins with `JMP FAR [CS:0800h]` at `10A7:000B`. Replay `READY` from clock 0 and execute the jump to `10A8:0000` as part of the test. The file uses the original Acid88 case numbers, 0 through 622.
 
-The queue operation status will contain either F, S, E or -. F indicates a "First Byte" of an instruction or instruction prefix has been read.  S indicates a "Subsequent" byte of an instruction has been read - either a modr/m, displacement, or operand. E indicates that the instruction queue has been Emptied/Flushed. All queue operation statuses reflect an operation that actually occurred on the previous cycle.  This field represents the QS0 and QS1 status lines of the 8088. 
+### v3/8088mph
 
-When the queue operation status is not '-', then the value of the queue byte read field is valid and represents the byte read from the queue. 
+Each [8088 MPH CPU test](./v3/8088mph/README.md) runs as one continuous sequence on a D8088-2. Replay `READY` from clock 0 in `8088mph.MOO.gz` to reproduce the IBM XT's refresh delays. `8088mph_raw.MOO.gz` contains only the 6,328 clocks of the timed body with `READY` high throughout.
 
-For more information on the 8088 and 8288 status lines, see their respective white papers.
+## Test Methodology
 
-### Undefined Instructions
+The tests are created by directly manipulating the 8088's bus and status pins by connecting them to the GPIO lines of an [ArduinoX86](https://github.com/dbalsom/arduinoX86) interface. In this manner every cycle of the CPU's activity is known and can be captured.
+
+A randomized initial CPU state can be loaded onto the CPU via means of a small register setup program, and the final register state dumped by writing each register in turn to a special IO port address.
+
+Since the 8088 exposes the `QS0` and `QS1` status pins, the exact cycle boundaries of instruction execution can be determined, allowing only the cycles representing instruction execution to be captured. There is a bit more to it, since setting up prefetched tests requires a bit more work. See the [ArduinoX86](https://github.com/dbalsom/arduinox86) project for more details.
+
+## Using the Tests
+
+To run a SST:
+
+  - Write the values in the initial RAM state to your emulator's memory.
+  - Use the values in the initial register state to set your emulator's CPU registers.
+  - Execute a far jump to the `CS:IP` specified by the test's initial state.
+
+### Prefetched Tests
+
+The instructions below apply to tests that start with a full queue. The [raw 8088 MPH test](./v3/8088mph/README.md) starts with one queued byte and a fetch already in progress.
+
+  - If cycle-accurate verification of bus activity is desired, the provided initial queue contents should be set after the prefetch queue is flushed by jumping to the `CS:IP` in the initial test state. This should trigger your emulator to suspend prefetching since the queue is full.
+
+  - You will need to add the length of the queue contents to your `PC` register (or adjust the reset vector `IP`) so that fetching begins at the correct address.
+
+  - Once you read the first instruction byte out of the queue to begin test execution, prefetching should be resumed since there is now room in the queue. It takes two cycles to begin a fetch after reading from a full queue. Tests with a full initial queue start with two `Ti` cycle states.
+
+  - If you're not interested in per-cycle validation, you can ignore the queue fields and not strictly validate code fetch bus transfers.
+
+### TIN Tests
+
+For v3 TIN tests, read all instruction bytes from RAM, including prefetches after a branch or interrupt. Apply writes in order. A [HALT](docs/halt.md) indication is a single `T1` followed by `Ti` until the next bus transfer.
+
+**TIN tests** (**T**rap, **I**nterrupt, **N**MI) can be used to test your emulator's handling of said signals.
+
+TIN test suites contain two additional `pin_bitfield0` values in the captured cycles, `INTR` and `NMI`. These pins were added to the MOO v1.2 specification.
+
+| Bit | Description        |
+| --- | ------------------ |
+| 0   | `ALE` pin          |
+| 1   | Unused on the 8088 |
+| 2   | `READY` pin        |
+| 3   | `LOCK` pin         |
+| 4   | `INTR` pin         |
+| 5   | `NMI` pin          |
+| 6   | `BUSY` pin         |
+| 7   | Reserved           |
+
+Both of these signals are active-high. In the `tin_cycle` test suite, these signals may assert between the first queue read of the instruction under test and the terminating queue read. Directed NMI cases can assert during prefix processing, before the target opcode is consumed. Replay the recorded CYCL input levels, including those early assertions.
+
+For `tin_instruction`, an initially high `NMI` in a prefetched test has already risen during queue setup. Latch it before clock 0. With an empty queue, the assertion occurs on clock 4 and the first queue read on clock 5. Instruction-stepped emulators should start the instruction with the requested inputs pending.
+
+See [Testing 8088 Interrupts, NMI and the Trap Flag](docs/interrupts.md) for details on interrupt timing and priority.
+
+#### Instruction-entry timing
+
+In `tin_instruction`, assert the requested `INTR` and `NMI` inputs one clock before the first guest queue read and keep them high through the end of the test. For an instruction-stepped emulator, mark them pending at instruction entry and honor `IF` and interrupt shadows.
+
+| Initial queue | First guest queue read | When to assert the requested inputs |
+| --- | ---: | --- |
+| Empty | Clock 5 | Clock 4, during the first fetch |
+| Prefetched | Clock 0 | Clock -1, during queue setup |
+
+Clocks are zero-based. On a prefetched test, a high `NMI` on clock 0 means the rising edge has already happened; raising it on clock 0 puts it a clock late. When using ArduinoX86, run firmware with `INITIAL_PINS` and pass `--mirror-initial-pins` for mirroring or `--replay-initial-pins` for validation (only for `tin_instruction`; replay `tin_cycle` at the recorded clock positions).
+
+#### TIN cycle corrections
+
+A `HALT` indication is a single `T1` with `ALE` asserted, followed by `Ti` idle clocks until the next bus transfer starts (keeping that next `T1` even if the CPU wakes early). Speculative fetches that overlapped existing writes now show the byte that was in RAM at the time of the fetch; clock counts, pin inputs, queue events, and final states are unchanged. For example, in [v3/full/tin_cycle/E8.MOO.gz](./v3/full/tin_cycle/E8.MOO.gz), test 1623, the fetch at `0F94Bh` reads `1Dh` from an earlier stack write.
+
+## Segment Override Prefixes
+
+Random segment override prefixes have been prepended to a percentage of instructions, even if they may not do anything. This isn't completely useless - a few bugs have been found in emulators where segment overrides had an effect when they should not have.
+
+## String Prefixes
+
+`REP`, `REPE`, or `REPNE` prefixes may be prepended to string instructions. In this event, `CX` is masked to 6 bits in the randomized v3 tests to produce reasonably sized tests (a string instruction with `CX`==`65535` would be over a million cycles in execution). The directed [v3/full/tin_rep_prefix](./v3/full/tin_rep_prefix/) tests use `CX` values of 0, 1 and 8.
+
+## Instruction Prefetching
+
+The generator normally supplies `0x90` (`NOP`) after the instruction sequence. If an interrupted `WAIT` restarts, the CPU can fetch `WAIT` again.
+
+## Test Formats
+
+Test loaders should select `*.MOO.gz`, not every `*.gz` file: the
+[core index](./v3/full/core/index.csv.gz) is also gzip-compressed. Per-test
+`FINA/RMSK` masks are authoritative for v3, including count-dependent flags.
+
+The `v2` 8088 test suite was distributed in two formats: `JSON`, and a simple chunked binary format I call `MOO` (Machine Opcode Operation). The `v3` test suite is only distributed here as `MOO`, but a [conversion script is available](https://github.com/dbalsom/moo/blob/main/python/moo2json.py) if you prefer the traditional `JSON` format.
+
+If your language of choice (such as C) lacks a convenient facility for parsing `JSON`, you may prefer the binary `MOO` format tests.
+
+You can find more information about the binary `MOO` format at the [MOO repository here](https://github.com/dbalsom/moo).
+This repository contains a Rust library crate for working with `MOO` files as well as code for parsing `MOO` files in C, C++ and Python.
+
+See [8088 SST JSON Format](docs/json_format.md) for a sample test and field descriptions, or refer to the [original v2 documentation](./v2/README.md#test-format).
+
+## Undefined Instructions
 
 Note that these tests include many undocumented/undefined opcodes and instruction forms. The 8088 has no concept of an invalid instruction, and will perform some task for any provided sequence of instruction bytes. Additionally, flags may be changed by documented instructions in ways that are officially undefined.
 
-### Per-Instruction Notes
+## Per-Instruction Notes
 
- - **0F**: POP CS is temporarily omitted from V2 of the test set.
- - **8F**: The behavior of 8F with reg != 0 is undefined. If you can figure out the rules governing its behavior, please let us know.
- - **9B**: WAIT is not included in this test set.
- - **8C, 8E**: These instructions are only defined for a reg value of 0-3, however only the first two bits are checked, so the test set contains random values for reg.
- - **8D, C4, C5**: 'r, r' forms of LEA, LES, LDS are undefined. These forms are not included in this test set due to disruption of the last calculated EA by the CPU set up routine.
- - **A4-A7, AA-AF**: CX is masked to 7 bits. This provides a reasonable test length, as the full 65535 value in CX with a REP prefix could result in over one million cycles.
- - **C6, C7**: Although the reg != 0 forms of these instructions are officially undefined, this field is ignored. Therefore, the test set contains random values for reg.
- - **D2, D3**: CL is masked to 6 bits. This shortens the possible test length, while still hopefully catching the case where CL is improperly masked to 5 bits (186+ behavior).
- - **E4, EC**: The byte forms of the IN instruction should return 0xFF on IO read.
- - **E5, ED**: The word forms of the IN instruction should return 0xFFFF on IO read.
- - **F0, F1**: The LOCK prefix is not exercised in this test set.
- - **F4**: HALT is not included in this test set.
- - **D4, F6.6, F6.7, F7.6, F7.7** - These instructions can generate a divide exception (more accurately, a Type-0 Interrupt). When this occurs, cycle traces continue until the first byte of the exception handler is fetched and read from the queue. The IVT entry for INT0 is set up to point to 1024 (0400h).
-     - NOTE: On the 8088 specifically, the return address pushed to the stack on divide exception is the address of the next instruction. This differs from the behavior of later CPUs and generic Intel IA-32 emulators.
- - **F6.7, F7.7** - Presence of a REP prefix preceding IDIV will invert the sign of the quotient, therefore REP prefixes are prepended to 10% of IDIV tests. This was only recently discovered by reenigne.
- - **FE**: The forms with reg field 2-7 are undefined and are not included.
+| Opcode(s)                      | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0F**                         | `v2` omits `POP CS`. `v3/full/core` includes 5,000 tests.<br/>`POP CS` will replace the value of `CS` without flushing the prefetch queue, which will likely cause unintended opcodes to execute unless the queue was emptied by jumping to this instruction.                                                                                                                                                                                                                                                                                                         |
+| **8F**                         | Only ModR/M `reg` = 0 is documented for `POP r/m16`. The 5,000 tests in `v3/full/core` use `reg` = 0. The [v3 undefined tests](./v3/full/undefined/core/8F.MOO.gz) cover nonzero `reg` values.                                                                                                                                                                                                                                                                                                                                                                        |
+| **9B**                         | The [v3/full/wait](./v3/full/wait/) suite exercises scheduled `TEST` levels, prefixes, TF, INTR and NMI.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **8C, 8E**                     | Only the low two bits of the ModR/M segment-register selector are checked. The regular v3 profiles use `reg` values 0-3. The v2 tests also include higher values.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **8D, C4, C5**                 | The register forms of `LEA`, `LES`, and `LDS` are undefined. The core tests use memory operands.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **A4-A7, AA-AF**               | For `REP`-prefixed string instructions, `CX` is masked to 6 bits in the randomized v3 tests. This provides a reasonable test length, as the full 65535 value in `CX` with a `REP` prefix could result in over one million cycles.                                                                                                                                                                                                                                                                                                                                     |
+| **C6, C7**                     | Only ModR/M `reg` = 0 is documented for these immediate `MOV` encodings. The 8088 ignores this field. The regular v3 profiles use `reg` = 0. The v2 tests also exercise nonzero values.                                                                                                                                                                                                                                                                                                                                                                               |
+| **D0.6, D1.6, D2.6, D3.6**     | On the 8088, `SETMO` (D0.6, D1.6) sets all destination bits to one. `SETMOC` (D2.6, D3.6) does the same if `CL` is nonzero. With `CL = 0`, the operand and flags are unchanged.                                                                                                                                                                                                                                                                                                                                                                                       |
+| **D2, D3**                     | The `OF` flag is undefined in the case that `CL > 1`. Using the flag mask from `metadata.json` will not validate correctness when `CL` is `0` or `1`.<br/>Later Intel CPUs limited the number of shifts possible by masking `CL` to 5 bits. However, the 8088 does not mask the value of `CL`, so shifts of up to 255 are possible.<br/>`CL` is masked to 6 bits in the main suite to shorten the possible test length while still hopefully catching the case where `CL` may be improperly masked to 5 bits.                                                         |
+| **E4, E5, EC, ED**             | All reads of IO port addresses should return `0xFF` or `0xFFFF` and incur no wait states. A word `IN` performs two byte reads and returns `0xFFFF`.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **F0**                         | The `LOCK` prefix is not exercised in the `v2` test suite. It is exercised in the `v3` test suite at a 2.5% probability.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **F1**                         | `F1` is an alias for the `LOCK` prefix. It is not exercised in this test suite.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **F4**                         | `v2` and `v3/full/core` omit `HLT`. A halted CPU needs an interrupt before it can read the next opcode from the queue. The [cycle-timed HLT tests](./v3/full/tin_cycle/F4.MOO.gz) vary interrupt timing. The [HLT pairs](./v3/full/tin_halt_tf/) exercise trap behavior across the preceding instruction.                                                                                                                                                                                                                                                             |
+| **D4, F6.6, F6.7, F7.6, F7.7** | These instructions can generate a divide exception (more accurately, a Type-0 Interrupt).<br/>When this occurs, cycle traces continue until the first byte of the exception handler is fetched and read from the queue. The IVT entry for INT0 varies by test in `v3`. The `v2` tests used a fixed handler at physical address `0x0400`.<br/>**NOTE:** On the 8088 specifically, the return address pushed to the stack on a divide exception is the address of the next instruction. This differs from the behavior of later CPUs and generic Intel IA-32 emulators. |
+| **F6.5, F7.5**                 | Presence of a `REP` prefix preceding `IMUL` will invert the sign of the product. This was not tested in `v2`. In `v3`, `REP` prefixes are prepended to 10% of `IMUL` tests.                                                                                                                                                                                                                                                                                                                                                                                           |
+| **F6.7, F7.7**                 | Presence of a `REP` prefix preceding `IDIV` will invert the sign of the quotient. Therefore, `REP` prefixes are prepended to 10% of `IDIV` tests.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **FE**                         | Forms with a ModR/M `reg` field of 2-7 are undefined. See [v3/full/undefined](./v3/full/undefined/README.md) for those cases.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **FF**                         | `v3/full/core` tests both register and memory operands for near `CALL` (`FF.2`), near `JMP` (`FF.4`), and `PUSH` (`FF.6` and the undocumented `FF.7`). Its far `CALL` (`FF.3`) and far `JMP` (`FF.5`) tests use only memory operands.                                                                                                                                                                                                                                                                                                                                 |
 
-### metadata.json
+## FAQs and General Advice
 
-If you are not interested in emulating the undefined behavior of the 8088, you can use the included metadata.json file which lists which instructions are undocumented or undefined and provides masks for undefined flags.
+### Why Are Instructions Longer Than Expected?
+
+Instruction cycles begin from the cycle in which the CPU's queue status lines indicate that an instruction "First Byte" has been fetched (`QS`==`0b01`).
+
+Instruction cycles end when the queue status lines indicate that the first byte of the next instruction has been read from the queue. If the instruction started fully prefetched and the next instruction byte was present in the queue at the end of the instruction, the instruction cycles should reflect the documented best-case timings. If the queue was empty at the end of execution, the extra cycles spent fetching the next instruction byte may make the instruction take longer than the documented timings. There is no indication from the CPU when an instruction ends - only when a new one begins. The 8088 can execute the final cycle of an instruction on the same cycle the first byte of the next instruction is read via the `NXT` microcode flag.
+
+### ModR/M Handling
+
+One simple thing that is easy to miss: when `BP` is referenced in an EA calculation, the default base register is `SS`, not `DS`.
+
+### Segment Wrapping
+
+The 8088 has wrapping semantics for segment addressing math. This means that a word accessed at segment `1000h` and offset `FFFFh` will access one byte at `1FFFFh` (`1000:FFFF`) and the second at `10000h` (`1000:0000`). The 8088 will wrap the entire address space as well at `FFFFFh`, rolling over to address `0` (in the IVT). This is the reason for the IBM AT's infamous [A20 gate](https://en.wikipedia.org/wiki/A20_line).
+
+The stack on the 8088 grows downwards, and thus the stack pointer (`SP`) is decremented by 2 on each `PUSH`. `SP` can therefore wrap from `0` to `FFFE` or from `1` to `FFFF` if unaligned.
+
+### How Do I Handle Undefined Flags?
+
+The 8088 ISA specifies that certain instructions leave one or more flags in an undefined state after execution. These flags are not indeterminate, but their state across steppings, models and CPU generations was not guaranteed.
+
+It is up to you if you wish to emulate undefined flags. There is real software that depends on them, such as Microsoft Flight Simulator 2. In addition, utilities such as CheckIt may fail to correctly identify your emulated CPU. In the worst case scenario, this could lead to incorrect code selection and crashes.
+
+If you wish to skip validation of undefined flags, you can use one of the provided **flag masks**. In the v3 suite, an [`RMSK`](https://github.com/dbalsom/moo/blob/main/doc/moo_format_v1.md#a-rmsk) chunk provides a mask for the `FLAGS` register in each test, so no external reference is required.
+
+See [Undefined Flags on the 8088](docs/undefined_flags.md) for the behavior of each instruction.
+
+### Handling Divide Exceptions
+
+If you are validating memory operations for both addresses and values, you might struggle a bit with `IDIV` exceptions. When the CPU enters the divide-exception handler, it pushes the `FLAGS` register, including several undefined flag bits, onto the stack. It is annoying to emulate the undefined flags for `IDIV` in a traditional instruction-stepped emulator, as flags are repeatedly calculated in a loop within the microcode division algorithm.
+
+The v3 `MOO` format files contain an [`EXCP` chunk](https://github.com/dbalsom/moo/blob/main/doc/moo_format_v1.md#4-excp) in the event that a interrupt 0 divide exception occurs; this chunk provides the physical address of the `FLAGS` word pushed to the stack.
+
+One good way to detect a divide exception is if a test suddenly performs four successive reads at addresses `00000`, `00001`, `00002` and `00003`.
+
+## metadata.json
+
+The included [v2/metadata.json](./v2/metadata.json) file lists which instructions are undocumented or undefined and provides masks for undefined flags.
 
 ```json
 {
     "url": "https://github.com/SingleStepTests/8088/",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "syntax_version": 2,
     "cpu": "8088",
     "cpu_detail": "AMD D8088 8441DMA (C)1982",
@@ -253,30 +324,42 @@ If you are not interested in emulating the undefined behavior of the 8088, you c
         "00": {
             "status": "normal"
         },
-        "01": {
-            "status": "normal"
-        },
-        "02": {
-            "status": "normal"
-        },
-        "03": {
-            "status": "normal"
-        },
-        ...
+        "D2": {
+            "reg": {
+                "4": {
+                    "status": "normal",
+                    "flags": "o....a..",
+                    "flags-mask": 63471
+                }
+            }
+        }
+    }
+}
 ```
 
-In metadata.json, opcodes are listed as object keys under the 'opcodes' field, each key being the opcode hexadecimal string representation padded to two digits. Each opcode entry has a 'status' field which may be 'normal', 'prefix', 'alias', 'undocumented', 'undefined', or 'fpu'.
+In metadata.json, opcodes are listed as object keys under the `opcodes` field. Each key is the opcode written as a two-digit hexadecimal string. Each opcode entry has a `status` field which may be `normal`, `prefix`, `alias`, `undocumented`, `undefined`, or `fpu`.
 
-An opcode marked 'prefix' is an instruction prefix. These opcodes will not have individual tests.
-An opcode marked 'alias' is simply an alias for another instruction. These exist because the mask that determines which microcode address maps to which opcode is not always perfectly specific. 
-An opcode marked 'undocumented' has well-defined and potentially useful behavior, such as SETMO and SETMOC. 
-An opcode marked 'undefined' likely has unusual or unpredictable behavior of limited usefulness.
-An opcode marked 'fpu' is an FPU instruction (ESC opcode).
+An opcode marked `prefix` is an instruction prefix. These opcodes will not have individual tests.
+An opcode marked `alias` is simply an alias for another instruction. These exist because the mask that determines which microcode address maps to which opcode is not always perfectly specific.
+An opcode marked `undocumented` has well-defined and potentially useful behavior, such as SETMO and SETMOC.
+An opcode marked `undefined` likely has unusual or unpredictable behavior of limited usefulness.
+An opcode marked `fpu` is an FPU instruction (ESC opcode).
 
-If present, the 'flags' field indicates which flags are undefined after the instruction has executed. A flag is either a letter from the pattern `odiszapc` indicating it is undefined, or a period, indicating it is defined. The 'flags-mask' field is a 16 bit value that can be applied with an AND to the flags register after instruction execution to clear any flags left undefined.
+If present, the `flags` field indicates which flags are undefined after the instruction has executed. A flag is either a letter from the pattern `odiszapc` indicating it is undefined, or a period, indicating it is defined. The `flags-mask` field is a 16-bit value that can be applied with an AND to the flags register after instruction execution to clear any flags left undefined.
 
-An opcode may have a 'reg' field which will be an object of opcode extensions/register specifiers represented by single digit string keys - this is the 'reg' field of the modrm byte.  Certain opcodes may be defined or undefined depending on their register specifier or opcode extension. Therefore, each entry within this 'reg' object will have the same fields as a top-level opcode object. 
+An opcode may have a `reg` field which will be an object of opcode extensions/register specifiers represented by single-digit string keys - this is the "reg" field of the ModR/M byte.  Certain opcodes may be defined or undefined depending on their register specifier or opcode extension. Therefore, each entry within this `reg` object will have the same fields as a top-level opcode object.
 
-### Special Thanks
+## Special Thanks To
 
-Thanks to Folkert van Heusden for his assistance in generating the V1 test suite.
+- **Thomas Harte** for developing the first SingleStepTests
+- **Andreas Jonsson** for the idea of hardware validation
+- **Ken Shirriff** for his work reverse-engineering the 8088 and 8086
+- **reenigne** for reverse-engineering the 8088 microcode
+- **Folkert van Heusden** for helping generate the v1 test suite
+- **Everyone** who has used these tests and given me feedback!
+
+## Related x86 Test Suites
+
+- [NEC V20](https://github.com/SingleStepTests/v20)
+- [NEC V30](https://github.com/SingleStepTests/v30)
+- [Intel 8086](https://github.com/SingleStepTests/8086)

@@ -1,0 +1,17 @@
+file,test_ct,mnemonic,regs mod,total cyc,min cyc,max cyc,avg cyc,total mr,min mr,max mr,total mw,min mw,max mw,code fetches,io reads,io writes,inta,f modified,f always set,f always clr,exceptions,exc_total,intr delayed tests,nmi delayed tests,trap delayed tests
+8C.MOO.gz,58,mov,"AX,BX,CX,DX,SI,DI,BP,SP",723,2,39,12.47,0,0,0,52,0,2,100,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+8D.MOO.gz,64,lea,"AX,CX,DX,SI,DI,BP,SP",1289,20,29,20.14,128,2,2,0,0,0,132,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+8E.MOO.gz,34,mov,"CS,SS,DS,ES",717,2,36,21.09,52,0,2,0,0,0,115,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+8F.MOO.gz,32,pop,"AX,BX,CX,DX,SI,DI,BP,SP",947,15,38,29.59,64,2,2,48,0,2,89,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+C4.MOO.gz,64,les,"ES,BX,CX,DX,SI,DI,BP,SP",2056,32,40,32.12,256,4,4,0,0,0,195,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+C5.MOO.gz,64,lds,"DS,BX,CX,DX,SI,DI,BP,SP",2056,32,40,32.12,256,4,4,0,0,0,195,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+C6.MOO.gz,34,mov,"AX,BX,CX,DX",687,4,37,20.21,0,0,0,26,0,1,127,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+C7.MOO.gz,34,mov,"AX,BX,CX,DX,SI,DI,BP,SP",821,7,43,24.15,0,0,0,52,0,2,134,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.2.MOO.gz,32,call,"AX,SP",1582,37,55,49.44,88,2,3,32,1,1,196,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.3.MOO.gz,32,call,"CS,AX,SP",2148,53,87,67.12,120,3,4,64,2,2,229,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.4.MOO.gz,32,jmp,AX,1428,32,64,44.62,88,2,3,0,0,0,229,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.5.MOO.gz,32,jmp,"CS,AX",1620,38,66,50.62,120,3,4,0,0,0,229,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.6.MOO.gz,32,push,"AX,SP",1380,29,59,43.12,88,2,3,32,1,1,189,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FE.7.MOO.gz,32,push,"AX,SP",1380,29,59,43.12,88,2,3,32,1,1,189,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FF.3.MOO.gz,32,call,"CS,SP",2088,65,73,65.25,128,4,4,128,4,4,163,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0
+FF.5.MOO.gz,32,jmp,CS,1352,42,50,42.25,128,4,4,0,0,0,163,0,0,0,........,........,........,-,0 events (0.0% of tests),0,0,0

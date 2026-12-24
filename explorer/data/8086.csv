@@ -1,0 +1,362 @@
+op,g,ex,rm,ud,pf,66,67,fc,fpu,pm,uc,fb,w,d,sr,ar,nea,io,flds,mc,mnemonic,dw_mnemonic,alt_names,lck,rep,so,reg,m,copt1,copt2,copt3,gop1,gop2,gop3,f_tested,f_mod,f_def,f_undef,f_values,exceptions,description
+00,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,ADD,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..szapc,,,,Add
+01,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,ADD,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..szapc,,,,Add
+02,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,ADD,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..szapc,,,,Add
+03,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,ADD,,,0,0,0,1,1,r16,r/m16,,Gvqp,Evqp,,,o..szapc,o..szapc,,,,Add
+04,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,ADD,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..szapc,,,,Add
+05,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,ADD,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..szapc,,,,Add
+06,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,sr,02c,PUSH,,,0,0,1,0,0,,,,ES,,,,,,,,,Push ES register
+07,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,sr,038,POP,,,0,0,1,0,0,,,,ES,,,,,,,,,Pop ES register
+08,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,OR,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+09,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,OR,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+0A,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,OR,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+0B,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,OR,,,0,0,0,1,1,r16,r/m16,,Gvqp,Evqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+0C,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,OR,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+0D,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,OR,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+0E,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,sR,02c,PUSH,,,0,0,1,0,0,,,,CS,,,,,,,,,Push CS register
+0F,,,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,sR,038,POP,,,0,0,1,0,0,,,,CS,,,,,,,,,Pop CS register
+10,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,ADC,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+11,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,ADC,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+12,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,ADC,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+13,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,ADC,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+14,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,ADC,,,0,0,0,0,0,AL,imm8,,AL,Ib,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+15,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,ADC,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,.......c,o..szapc,o..szapc,,,,Add with carry flag
+16,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,Sr,02c,PUSH,,,0,0,1,0,0,,,,SS,,,,,,,,,Push SS Register
+17,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,Sr,038,POP,,,0,0,1,0,0,,,,SS,,,,,,,,,Pop SS Register
+18,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,SBB,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+19,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,SBB,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+1A,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,SBB,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+1B,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,SBB,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+1C,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,SBB,,,0,0,0,0,0,AL,imm8,,AL,Ib,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+1D,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,SBB,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+1E,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,SR,02c,PUSH,,,0,0,1,0,0,,,,DS,,,,,,,,,Push DS register
+1F,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,SR,038,POP,,,0,0,1,0,0,,,,DS,,,,,,,,,Pop DS register
+20,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,AND,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+21,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,AND,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+22,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,AND,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+23,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,AND,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+24,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,AND,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+25,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,AND,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+26,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,ES,,,0,0,1,0,0,,,,ES,,,,,,,,,ES segment override prefix
+27,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,,144,DAA,,,0,0,1,0,0,,,,AL,,,.....a.c,o..szapc,...szapc,o.......,,,Decimal Adjust AL after Addition
+28,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,SUB,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..szapc,,,,Subtract
+29,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,SUB,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..szapc,,,,Subtract
+2A,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,SUB,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..szapc,,,,Subtract
+2B,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,SUB,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,,o..szapc,o..szapc,,,,Subtract
+2C,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,SUB,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..szapc,,,,Subtract
+2D,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,SUB,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..szapc,,,,Subtract
+2E,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,CS,,,0,0,1,0,0,,,,CS,,,,,,,,,CS segment override prefix
+2F,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,,144,DAS,,,0,0,1,0,0,,,,AL,,,.....a.c,o..szapc,...szapc,o.......,,,Decimal Adjust AL after Subtraction
+30,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,XOR,,,1,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+31,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,XOR,,,1,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+32,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,XOR,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+33,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,XOR,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+34,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,XOR,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+35,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,XOR,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+36,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,SS,,,0,0,1,0,0,,,,SS,,,,,,,,,SS segment override prefix
+37,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,,148,AAA,,,0,0,1,0,0,,,,AL,AH,,.....a..,o..szapc,.....a.c,o..sz.p.,,,ASCII Adjust After Addition
+38,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dw,008,CMP,,,0,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..szapc,,,,Compare Two Operands
+39,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,dW,008,CMP,,,0,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..szapc,,,,Compare Two Operands
+3A,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,008,CMP,,,0,0,0,1,1,r8,r/m8,,Gb,Eb,,,o..szapc,o..szapc,,,,Compare Two Operands
+3B,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,008,CMP,,,0,0,0,1,1,r16/32,r/m16,,Gvqp,Evqp,,,o..szapc,o..szapc,,,,Compare Two Operands
+3C,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,018,CMP,,,0,0,0,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..szapc,,,,Compare Two Operands
+3D,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,018,CMP,,,0,0,0,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..szapc,,,,Compare Two Operands
+3E,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,DS,,,0,0,1,0,0,,,,DS,,,,,,,,,DS segment override prefix
+3F,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,,148,AAS,,,0,0,1,0,0,,,,AL,AH,,.....a..,o..szapc,.....a.c,o..sz.p.,,,ASCII Adjust AL After Subtraction
+40,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment AX by 1
+41,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment CX by 1
+42,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment DX by 1
+43,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment BX by 1
+44,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment SP by 1
+45,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment BP by 1
+46,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment SI by 1
+47,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,INC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Increment DI by 1
+48,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement AX by 1
+49,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement CX by 1
+4A,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement DX by 1
+4B,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement BX by 1
+4C,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement SP by 1
+4D,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement BP by 1
+4E,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement SI by 1
+4F,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,17c,DEC,,,0,0,1,0,0,,,,Zv,,,,o..szap.,o..szap.,,,,Decrement DI by 1
+50,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push AX onto the Stack
+51,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push CX onto the Stack
+52,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push DX onto the stack
+53,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push BX onto the stack
+54,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push SP onto the stack
+55,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push BP onto the stack
+56,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push SI onto the stack
+57,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,028,PUSH,,,0,0,1,0,0,,,,Zv,,,,,,,,,Push DI onto the stack
+58,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to AX
+59,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to CX
+5A,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to DX
+5B,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to BX
+5C,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to SP
+5D,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to BP
+5E,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to SI
+5F,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,r,034,POP,,,0,0,1,0,0,,,,Zv,,,,,,,,,Pop Value from the Stack to DI
+60,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tttn,0e8,JO,,,0,0,1,0,0,rel8,,,Jbs,,,o.......,,,,,,Jump short if overflow (OF=1)
+61,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tttN,0e8,JNO,,,0,0,1,0,0,rel8,,,Jbs,,,o.......,,,,,,Jump short if not overflow (OF=0)
+62,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,ttTn,0e8,JB,,"JNAE,JC",0,0,1,0,0,rel8,,,Jbs,,,.......c,,,,,,Jump short if below/not above or equal/carry (CF=1)
+63,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,ttTN,0e8,JNB,,"JAE,JNC",0,0,1,0,0,rel8,,,Jbs,,,.......c,,,,,,Jump short if not below/above or equal/not carry (CF=0)
+64,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTtn,0e8,JZ,,JE,0,0,1,0,0,rel8,,,Jbs,,,....z...,,,,,,Jump short if zero/equal (ZF=1)
+65,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTtN,0e8,JNZ,,JNE,0,0,1,0,0,rel8,,,Jbs,,,....z...,,,,,,Jump short if not zero/not equal (ZF=0)
+66,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTTn,0e8,JBE,,JNA,0,0,1,0,0,rel8,,,Jbs,,,....z..c,,,,,,Jump short if below or equal/not above (CF=1 OR ZF=1)
+67,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTTN,0e8,JNBE,,JA,0,0,1,0,0,rel8,,,Jbs,,,....z..c,,,,,,Jump short if not below or equal/above (CF=0 AND ZF=0)
+68,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,Tttn,0e8,JS,,,0,0,1,0,0,rel8,,,Jbs,,,...s....,,,,,,Jump short if sign (SF=1)
+69,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TttN,0e8,JNS,,,0,0,1,0,0,rel8,,,Jbs,,,...s....,,,,,,Jump short if not sign (SF=0)
+6A,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TtTn,0e8,JP,,JPE,0,0,1,0,0,rel8,,,Jbs,,,......p.,,,,,,Jump short if parity/parity even (PF=1)
+6B,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TtTN,0e8,JNP,,JPO,0,0,1,0,0,rel8,,,Jbs,,,......p.,,,,,,Jump short if not parity/parity odd (PF=0)
+6C,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTtn,0e8,JL,,JNGE,0,0,1,0,0,rel8,,,Jbs,,,o..s....,,,,,,Jump short if less/not greater (SF!=OF)
+6D,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTtN,0e8,JNL,,JGE,0,0,1,0,0,rel8,,,Jbs,,,o..s....,,,,,,Jump short if not less/greater or equal (SF=OF)
+6E,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTTn,0e8,JLE,,JNGE,0,0,1,0,0,rel8,,,Jbs,,,o..sz...,,,,,,Jump short if less or equal/not greater ((ZF=1) OR (SF!=OF))
+6F,,,,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTTN,0e8,JNLE,,JG,0,0,1,0,0,rel8,,,Jbs,,,o..sz...,,,,,,Jump short if not less nor equal/greater ((ZF=0) AND (SF=OF))
+70,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tttn,0e8,JO,,,0,0,1,0,0,rel8,,,Jbs,,,o.......,,,,,,Jump short if overflow (OF=1)
+71,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tttN,0e8,JNO,,,0,0,1,0,0,rel8,,,Jbs,,,o.......,,,,,,Jump short if not overflow (OF=0)
+72,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,ttTn,0e8,JB,,"JNAE,JC",0,0,1,0,0,rel8,,,Jbs,,,.......c,,,,,,Jump short if below/not above or equal/carry (CF=1)
+73,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,ttTN,0e8,JNB,,"JAE,JNC",0,0,1,0,0,rel8,,,Jbs,,,.......c,,,,,,Jump short if not below/above or equal/not carry (CF=0)
+74,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTtn,0e8,JZ,,JE,0,0,1,0,0,rel8,,,Jbs,,,....z...,,,,,,Jump short if zero/equal (ZF=1)
+75,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTtN,0e8,JNZ,,JNE,0,0,1,0,0,rel8,,,Jbs,,,....z...,,,,,,Jump short if not zero/not equal (ZF=0)
+76,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTTn,0e8,JBE,,JNA,0,0,1,0,0,rel8,,,Jbs,,,....z..c,,,,,,Jump short if below or equal/not above (CF=1 OR ZF=1)
+77,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,tTTN,0e8,JNBE,,JA,0,0,1,0,0,rel8,,,Jbs,,,....z..c,,,,,,Jump short if not below or equal/above (CF=0 AND ZF=0)
+78,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,Tttn,0e8,JS,,,0,0,1,0,0,rel8,,,Jbs,,,...s....,,,,,,Jump short if sign (SF=1)
+79,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TttN,0e8,JNS,,,0,0,1,0,0,rel8,,,Jbs,,,...s....,,,,,,Jump short if not sign (SF=0)
+7A,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TtTn,0e8,JP,,JPE,0,0,1,0,0,rel8,,,Jbs,,,......p.,,,,,,Jump short if parity/parity even (PF=1)
+7B,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TtTN,0e8,JNP,,JPO,0,0,1,0,0,rel8,,,Jbs,,,......p.,,,,,,Jump short if not parity/parity odd (PF=0)
+7C,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTtn,0e8,JL,,JNGE,0,0,1,0,0,rel8,,,Jbs,,,o..s....,,,,,,Jump short if less/not greater (SF!=OF)
+7D,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTtN,0e8,JNL,,JGE,0,0,1,0,0,rel8,,,Jbs,,,o..s....,,,,,,Jump short if not less/greater or equal (SF=OF)
+7E,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTTn,0e8,JLE,,JNGE,0,0,1,0,0,rel8,,,Jbs,,,o..sz...,,,,,,Jump short if less or equal/not greater ((ZF=1) OR (SF!=OF))
+7F,,,,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,TTTN,0e8,JNLE,,JG,0,0,1,0,0,rel8,,,Jbs,,,o..sz...,,,,,,Jump short if not less nor equal/greater ((ZF=0) AND (SF=OF))
+80,1,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,ADD,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Add
+80,1,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,OR,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+80,1,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,ADC,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,.......c,o..szapc,o..szapc,,,,Add with Carry
+80,1,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,SBB,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+80,1,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,AND,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+80,1,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,SUB,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Subtract
+80,1,6,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,XOR,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+80,1,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,CMP,,,0,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Compare Two Operands
+81,1,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,ADD,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..szapc,,,,Add
+81,1,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,OR,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+81,1,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,ADC,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,.......c,o..szapc,o..szapc,,,,Add with Carry
+81,1,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,SBB,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+81,1,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,AND,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+81,1,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,SUB,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..szapc,,,,Subtract
+81,1,6,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,XOR,,,1,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+81,1,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,00c,CMP,,,0,0,0,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..szapc,,,,Compare Two Operands
+82,1,0,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,ADD,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Add
+82,1,1,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,OR,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+82,1,2,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,ADC,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,.......c,o..szapc,o..szapc,,,,Add with Carry
+82,1,3,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,SBB,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+82,1,4,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,AND,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+82,1,5,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,SUB,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Subtract
+82,1,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,XOR,,,1,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+82,1,7,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,00c,CMP,,,0,0,0,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..szapc,,,,Compare Two Operands
+83,1,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,ADD,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..szapc,,,,Add
+83,1,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,OR,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Inclusive OR
+83,1,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,ADC,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,.......c,o..szapc,o..szapc,,,,Add with Carry
+83,1,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,SBB,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,.......c,o..szapc,o..szapc,,,,Subtract with borrow
+83,1,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,AND,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical AND
+83,1,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,SUB,,,1,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..szapc,,,,Subtract
+83,1,6,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,XOR,,,0,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Exclusive OR
+83,1,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,SW,00c,CMP,,,0,0,0,1,1,r/m16,imm_i8,,Evqp,Ibs,,,o..szapc,o..szapc,,,,Compare Two Operands
+84,,,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,dw,094,TEST,,,0,0,0,1,1,r/m8,r8,,Eb,Gb,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+85,,,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,dW,094,TEST,,,0,0,0,1,1,r/m16,r16,,Evqp,Gvqp,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+86,,,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,Dw,0a4,XCHG,,,1,0,0,1,1,r8,r/m8,,Gb,Eb,,,,,,,,Exchange Register/Memory with Register
+87,,,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,DW,0a4,XCHG,,,1,0,0,1,1,r16,r/m16,,Gvqp,Evqp,,,,,,,,Exchange Register/Memory with Register
+88,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,dw,000,MOV,,,0,0,1,1,1,r/m8,r8,,Eb,Gb,,,,,,,,Move
+89,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,dW,000,MOV,,,0,0,1,1,1,r/m16,r16,,Evqp,Gvqp,,,,,,,,Move
+8A,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,Dw,000,MOV,,,0,0,1,1,1,r8,r/m8,,Gb,Eb,,,,,,,,"Move, (Reverse direction of 0x88)"
+8B,,,,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,DW,000,MOV,,,0,0,1,1,1,r16,r/m16,,Gvqp,Evqp,,,,,,,,"Move, (Reverse direction of 0x89)"
+8C,,,,0,0,0,0,0,0,0,1,0,0,1,1,0,1,0,d,0ec,MOV,,,0,0,1,1,1,r/m16,Sreg,,Mw,Sw,,,,,,,,Move *First operand is Mw or Rvqp
+8D,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,004,LEA,,,0,0,1,0,1,,,,Gvqp,M,,,,,,,,Load Effective Address
+8E,,,,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,D,0ec,MOV,,,0,0,1,1,1,Sreg,r/m16,,Sw,Ew,,,,,,,,Move
+8F,,0,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Pop a Value from the Stack
+8F,,1,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,2,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,3,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,4,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,5,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,6,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+8F,,7,,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,W,040,POP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Undocumented: Alias for POP r/m16
+90,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,NOP,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register AX with Register AX (NOP)
+91,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register CX with Register AX
+92,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register DX with Register AX
+93,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register BX with Register AX
+94,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register SP with Register AX
+95,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register BP with Register AX
+96,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register SI with Register AX
+97,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,084,XCHG,,,0,0,1,0,0,reg16,AX,,Zvqp,AX,,,,,,,,Exchange Register DI with Register AX
+98,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,054,CBW,,,0,0,1,0,0,,,,AX,AL,,,,,,,,Convert Byte to Word
+99,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,058,CWD,,,0,0,1,0,0,,,,DX,AX,,,,,,,,Convert Word to Doubleword
+9A,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,,070,CALLF,,,0,0,1,0,0,,,,Ap,,,,,,,,,Call Procedure
+9B,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,0f8,WAIT,,,0,0,1,0,0,,,,,,,,,,,,,Wait
+9C,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,030,PUSHF,,,0,0,1,0,0,,,,Fwo,,,,,,,,,Push FLAGS Register onto the Stack
+9D,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,03c,POPF,,,0,0,1,0,0,,,,Fwo,,,,.oditszapc,.oditszapc,,,,Pop Stack into FLAGS Register
+9E,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,100,SAHF,,,0,0,1,0,0,,,,AH,,,,...szapc,...szapc,,,,Store AH into Flags
+9F,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,104,LAHF,,,0,0,1,0,0,,,,AH,,,...szapc,,,,,,Load Status Flags into AH Register
+A0,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,060,MOV,,,0,0,1,0,0,AL,offset8,,AL,Ob,,,,,,,,Move *Only instructions to use Offset operand type
+A1,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,060,MOV,,,0,0,1,0,0,AX,offset16,,AX,Ovqp,,,,,,,,Move *Only instructions to use Offset operand type
+A2,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,064,MOV,,,0,0,1,0,0,offset8,AL,,Ob,AL,,,,,,,,Move *Only instructions to use Offset operand type
+A3,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,064,MOV,,,0,0,1,0,0,offset16,AX,,Ovqp,AX,,,,,,,,Move *Only instructions to use Offset operand type
+A4,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,12c,MOVSB,,,0,1,1,0,0,,,,Yb,Xb,,.d......,,,,,,Move Data from String to String
+A5,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,12c,MOVSW,,,0,1,1,0,0,,,,Ywo,Xwo,,.d......,,,,,,Move Data from String to String
+A6,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,120,CMPSB,,,0,1,1,0,0,,,,Yb,Xb,,.d......,o..szapc,o..szapc,,,,Compare String Operands
+A7,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,120,CMPSW,,,0,1,1,0,0,,,,Ywo,Xwo,,.d......,o..szapc,o..szapc,,,,Compare String Operands
+A8,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,09C,TEST,,,0,0,1,0,0,AL,imm8,,AL,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+A9,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,09C,TEST,,,0,0,1,0,0,AX,imm16,,AX,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+AA,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,11c,STOSB,,,0,1,1,0,0,,,,Yb,AL,,.d......,,,,,,Store String
+AB,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,11c,STOSW,,,0,1,1,0,0,,,,Ywo,AX,,.d......,,,,,,Store String
+AC,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,12c,LODSB,,,0,1,1,0,0,,,,AL,Xb,,.d......,,,,,,Load String
+AD,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,12c,LODSW,,,0,1,1,0,0,,,,AX,Xwo,,.d......,,,,,,Load String
+AE,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,w,120,SCASB,,,0,1,1,0,0,,,,Yb,AL,,.d......,o..szapc,o..szapc,,,,Scan String
+AF,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,W,120,SCASW,,,0,1,1,0,0,,,,Ywo,AX,,.d......,o..szapc,o..szapc,,,,Scan String
+B0,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B1,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B2,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B3,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B4,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B5,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B6,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B7,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r8,imm8,,Zb,Ib,,,,,,,,Move
+B8,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+B9,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BA,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BB,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BC,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BD,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BE,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+BF,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,r,01c,MOV,,,0,0,1,0,0,r16,imm16,,Zvqp,Ivqp,,,,,,,,Move
+C0,,,,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0cc,RETN,,RET,0,0,1,0,0,imm16,,,Iw,,,,,,,,,Return from procedure
+C1,,,,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0bc,RETN,,RET,0,0,1,0,0,,,,,,,,,,,,,Return from procedure
+C2,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0cc,RETN,,,0,0,1,0,0,imm16,,,Iw,,,,,,,,,Return from procedure
+C3,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0bc,RETN,,,0,0,1,0,0,,,,,,,,,,,,,Return from procedure
+C4,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,0f0,LES,,,0,0,1,0,1,es,reg16,,ES,Gv,Mp,,,,,,,Load Far Pointer
+C5,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,0f4,LDS,,,0,0,1,0,1,ds,reg16,,DS,Gv,Mp,,,,,,,Load Far Pointer
+C6,,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,Move
+C6,,1,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,2,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,3,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,4,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,5,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C6,,7,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,w,014,MOV,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,,,,,,"Undocumented: Alias for MOV r/m8, imm8"
+C7,,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,Move
+C7,,1,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,2,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,3,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,4,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,5,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C7,,7,,1,0,0,0,0,0,0,1,0,1,0,0,0,1,0,W,014,MOV,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,,,,,,"Undocumented: Alias for MOV r/m16, imm16"
+C8,,,,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0cc,RETF,,,0,0,1,0,0,imm16,,,Iw,,,,,,,,,Return from procedure
+C9,,,,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0c0,RETF,,,0,0,1,0,0,,,,,,,,,,,,,Return from procedure
+CA,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0cc,RETF,,,0,0,1,0,0,imm16,,,Iw,,,,,,,,,Return from procedure
+CB,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0c0,RETF,,,0,0,1,0,0,,,,,,,,,,,,,Return from procedure
+CC,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,1b0,INT3,,,0,0,1,0,0,3,eFlags,,3,Fv,,,..i.....,..i.....,,..i.....,,Call to Interrupt Procedure
+CD,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,1a8,INT,,,0,0,1,0,0,imm8,eFlags,,Ib,Fv,,,..i.....,..i.....,,..i.....,,Call to Interrupt Procedure
+CE,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,1ac,INTO,,,0,0,1,0,0,,,,Fv,,,o.......,..i.....,..i.....,,..i.....,,Call to Interrupt Procedure
+CF,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0c8,IRET,,,0,0,1,0,0,,,,Fwo,,,,.oditszapc,.oditszapc,,,,Interrupt Return
+D0,2,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,ROL,,,0,0,0,1,1,r/m8,,,Eb,1,,,o......c,o..szapc,,,,Rotate
+D0,2,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,ROR,,,0,0,0,1,1,r/m8,,,Eb,1,,,o......c,o..szapc,,,,Rotate
+D0,2,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,RCL,,,0,0,0,1,1,r/m8,,,Eb,1,,.......c,o......c,o..szapc,,,,Rotate
+D0,2,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,RCR,,,0,0,0,1,1,r/m8,,,Eb,1,,.......c,o......c,o..szapc,,,,Rotate
+D0,2,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,SHL,,SAL,0,0,0,1,1,r/m8,,,Eb,1,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D0,2,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,SHR,,,0,0,0,1,1,r/m8,,,Eb,1,,,o..szapc,o..sz.pc,.....a..,...s....,,Shift
+D0,2,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,SETMO,,,0,0,0,1,1,,,,,,,,o..szapc,o..szapc,........,o..SzaPc,,SETMO: Undocumented instruction
+D0,2,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,088,SAR,,,0,0,0,1,1,r/m8,,,Eb,1,,,o..szapc,o..sz.pc,.....a..,o.......,,Shift
+D1,2,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,ROL,,,0,0,0,1,1,r/m16,,,Evqp,1,,,o......c,o..szapc,,,,Rotate
+D1,2,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,ROR,,,0,0,0,1,1,r/m16,,,Evqp,1,,,o......c,o..szapc,,,,Rotate
+D1,2,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,RCL,,,0,0,0,1,1,r/m16,,,Evqp,1,,.......c,o......c,o..szapc,,,,Rotate
+D1,2,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,RCR,,,0,0,0,1,1,r/m16,,,Evqp,1,,.......c,o......c,o..szapc,,,,Rotate
+D1,2,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,SHL,,SAL,0,0,0,1,1,r/m16,,,Evqp,1,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D1,2,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,SHR,,,0,0,0,1,1,r/m16,,,Evqp,1,,,o..szapc,o..sz.pc,.....a..,...s....,,Shift
+D1,2,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,SETMO,,,0,0,0,1,1,,,,,,,,o..szapc,o..szapc,........,o..SzaPc,,SETMO: Undocumented instruction
+D1,2,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,088,SAR,,,0,0,0,1,1,r/m16,,,Evqp,1,,,o..szapc,o..sz.pc,.....a..,o.......,,Shift
+D2,2,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,ROL,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,,o......c,o..szapc,,,,Rotate
+D2,2,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,ROR,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,,o......c,o..szapc,,,,Rotate
+D2,2,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,RCL,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,.......c,o......c,o..szapc,,,,Rotate
+D2,2,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,RCR,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,.......c,o......c,o..szapc,,,,Rotate
+D2,2,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,SHL,,SAL,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D2,2,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,SHR,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D2,2,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,SETMOC,,,0,0,0,1,1,,,,,,,,o..szapc,o..szapc,........,o..SzaPc,,SETMOC: Undocumented instruction; flag values apply when CL != 0; CL = 0 preserves flags
+D2,2,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,08c,SAR,,,0,0,0,1,1,r/m8,CL reg,,Eb,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D3,2,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,ROL,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,,o......c,o..szapc,,,,Rotate
+D3,2,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,ROR,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,,o......c,o..szapc,,,,Rotate
+D3,2,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,RCL,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,.......c,o......c,o..szapc,,,,Rotate
+D3,2,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,RCR,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,.......c,o......c,o..szapc,,,,Rotate
+D3,2,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,SHL,,SAL,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D3,2,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,SHR,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D3,2,6,,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,SETMOC,,,0,0,0,1,1,,,,,,,,o..szapc,o..szapc,........,o..SzaPc,,SETMOC: Undocumented instruction; flag values apply when CL != 0; CL = 0 preserves flags
+D3,2,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,08c,SAR,,,0,0,0,1,1,r/m16,CL reg,,Evqp,CL,,,o..szapc,o..sz.pc,.....a..,,,Shift
+D4,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,174,AAM,,,0,0,1,0,0,,,,AL,AH,Ib,,o..szapc,...sz.p.,o....a.c,,,ASCII Adjust AX After Multiply
+D5,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,170,AAD,,,0,0,1,0,0,,,,AL,AH,Ib,,o..szapc,...sz.p.,o....a.c,,,ASCII Adjust AX Before Division
+D6,,,,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,0a0,SALC,,,0,0,1,0,0,,,,AL,,,,,,,,,Undocumented: Set Carry flag in AL
+D7,,,,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,10c,XLAT,,XLATB,0,0,1,0,0,,,,AL,BBb,,,,,,,,Table Look-up Translation
+D8,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+D9,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DA,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DB,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DC,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DD,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DE,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+DF,,,,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,,108,ESC,,,0,0,1,1,1,,,,,,,,,,,,,FPU Instruction
+E0,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,138,LOOPNE,,LOOPNZ,0,0,1,0,0,CX,rel8,,CX,Jbs,,....z...,,,,,,Decrement count; Jump short if count!=0 and ZF=0
+E1,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,138,LOOPE,,LOOPZ,0,0,1,0,0,CX,rel8,,CX,Jbs,,....z...,,,,,,Decrement count; Jump short if count!=0 and ZF=1
+E2,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,140,LOOP,,,0,0,1,0,0,CX,rel8,,CX,Jbs,,,,,,,,Decrement count; Jump short if count!=0
+E3,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,134,JCXZ,,,0,0,1,0,0,rel8,CX,,Jbs,CX,,,,,,,,Jump short if CX register is 0
+E4,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,w,0ac,IN,,,0,0,1,0,0,al,imm8,,AL,Ib,,,,,,,,Input from Port
+E5,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,W,0ac,IN,,,0,0,1,0,0,ax,imm8,,AX,Ib,,,,,,,,Input from Port
+E6,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,w,0b0,OUT,,,0,0,1,0,0,imm8,al,,Ib,AL,,,,,,,,Output to Port
+E7,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,W,0b0,OUT,,,0,0,1,0,0,imm8,ax,,Ib,AX,,,,,,,,Output to Port
+E8,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,07c,CALL,,,0,0,1,0,0,rel16,,,Jvds,,,,,,,,,Call Procedure
+E9,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0d0,JMP,,,0,0,1,0,0,rel16,,,Jvds,,,,,,,,,Jump
+EA,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0e0,JMPF,,,0,0,1,0,0,ptr16,,,Ap,,,,,,,,,Jump
+EB,,,,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,0d0,JMP,,,0,0,1,0,0,rel8,,,Jbs,,,,,,,,,Jump
+EC,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,w,0b4,IN,,,0,0,1,0,0,,,,AL,DX,,,,,,,,Input from Port
+ED,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,W,0b4,IN,,,0,0,1,0,0,,,,AX,DX,,,,,,,,Input from Port
+EE,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,w,0b8,OUT,,,0,0,1,0,0,dx,al,,DX,AL,,,,,,,,Output to Port
+EF,,,,0,0,0,0,0,0,0,1,0,1,0,0,1,1,1,W,0b8,OUT,,,0,0,1,0,0,,,,DX,AX,,,,,,,,Output to Port
+F0,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,LOCK,,,0,0,1,0,0,,,,,,,,,,,,,Assert LOCK# Signal Prefix
+F1,,,,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,LOCK,,,0,0,1,0,0,,,,,,,,,,,,,Assert LOCK# Signal Prefix
+F2,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,REPNZ,,REPNE,0,0,1,0,0,,,,CX,,,....z...,,,,,,Repeat String Operation Prefix
+F3,,,,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,,,REPZ,,REPE,0,0,1,0,0,,,,CX,,,....z...,,,,,,Repeat String Operation Prefix
+F4,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,HLT,,,0,0,1,0,0,,,,,,,,,,,,,Halt
+F5,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,CMC,,,0,0,1,0,0,,,,,,,.......c,.......c,.......c,,,,Complement Carry Flag
+F6,3,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,098,TEST,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+F6,3,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,098,TEST,,,0,0,1,1,1,r/m8,imm8,,Eb,Ib,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+F6,3,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,04c,NOT,,,1,0,1,1,1,r/m8,,,Eb,,,,,,,,,One's Complement Negation
+F6,3,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,050,NEG,,,1,0,1,1,1,r/m8,,,Eb,,,,o..szapc,o..szapc,,,,Two's Complement Negation
+F6,3,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,150,MUL,,,0,0,1,1,1,r/m8,,,AX,AL,Eb,,o..szapc,o......c,...szap.,,,Unsigned Multiply
+F6,3,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,150,IMUL,,,0,0,1,1,1,r/m8,,,AX,AL,Eb,,o..szapc,o......c,...szap.,,,Signed Multiply
+F6,3,6,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,160,DIV,,,0,0,1,1,1,r/m8,,,AL,AH,AX,,o..szapc,,o..szapc,,,Unsigned Divide
+F6,3,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,w,160,IDIV,,,0,0,1,1,1,r/m8,,,AL,AH,AX,,o..szapc,,o..szapc,,,Signed Divide
+F7,3,0,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,098,TEST,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+F7,3,1,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,098,TEST,,,0,0,1,1,1,r/m16,imm16,,Evqp,Ivds,,,o..szapc,o..sz.pc,.....a..,o......c,,Logical Compare
+F7,3,2,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,04c,NOT,,,1,0,1,1,1,r/m16,,,Evqp,,,,,,,,,One's Complement Negation
+F7,3,3,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,050,NEG,,,1,0,1,1,1,r/m16,,,Evqp,,,,o..szapc,o..szapc,,,,Two's Complement Negation
+F7,3,4,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,150,MUL,,,0,0,1,1,1,r/m16,,,DX,AX,Evqp,,o..szapc,o......c,...szap.,,,Unsigned Multiply
+F7,3,5,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,150,IMUL,,,0,0,1,1,1,r/m16,,,DX,AX,Evqp,,o..szapc,o......c,...szap.,,,Signed Multiply
+F7,3,6,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,160,DIV,,,0,0,1,1,1,r/m16,,,DX,AX,Evqp,,o..szapc,,o..szapc,,,Unsigned Divide
+F7,3,7,,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,W,160,IDIV,,,0,0,1,1,1,r/m16,,,DX,AX,Evqp,,o..szapc,,o..szapc,,,Signed Divide
+F8,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,CLC,,,0,0,1,0,0,,,,,,,,.......c,.......c,,.......c,,Clear Carry Flag
+F9,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,STC,,,0,0,1,0,0,,,,,,,,.......c,.......c,,.......C,,Set Carry Flag
+FA,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,CLI,,,0,0,1,0,0,,,,,,,,..i.....,..i.....,,..i.....,,Clear Interrupt Flag
+FB,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,STI,,,0,0,1,0,0,,,,,,,,..i.....,..i.....,,..I.....,,Set Interrupt Flag
+FC,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,CLD,,,0,0,1,0,0,,,,,,,,.d......,.d......,,.d......,,Clear Direction Flag
+FD,,,,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,,,STD,,,0,0,1,0,0,,,,,,,,.d......,.d......,,.D......,,Set Direction Flag
+FE,4,0,,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,w,020,INC,,,1,0,1,1,1,r/m8,,,Eb,,,,o..szap.,o..szap.,,,,Increment by 1
+FE,4,1,,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,w,020,DEC,,,1,0,1,1,1,r/m8,,,Eb,,,,o..szap.,o..szap.,,,,Decrement by 1
+FE,4,2,,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,w,074,CALL,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: Mangled 8-bit version of CALL routine.
+FE,4,3,,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,w,068,CALLF,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: Mangled 8-bit version of CALL routine.
+FE,4,4,,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,w,0D8,JMP,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: Mangled 8-bit version of JMP routine.
+FE,4,5,,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,w,0DC,JMPF,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: Mangled 8-bit version of JMP routine.
+FE,4,6,,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,w,026,PUSH,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: PUSH single byte to stack(!) (Tested on real 8088)
+FE,4,7,,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,w,026,PUSH,,,0,0,1,1,1,r/m8,,,Eb,,,,,,,,,UNDOC: PUSH single byte to stack(!) (Tested on real 8088)
+FF,5,0,,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,W,020,INC,,,1,0,1,1,1,r/m16,,,Evqp,,,,o..szap.,o..szap.,,,,Increment by 1
+FF,5,1,,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,W,020,DEC,,,1,0,1,1,1,r/m16,,,Evqp,,,,o..szap.,o..szap.,,,,Decrement by 1
+FF,5,2,,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,W,074,CALL,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Call Procedure
+FF,5,3,,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,W,068,CALLF,,,0,0,1,0,1,r/m16,,,Mptp,,,,,,,,,Call Procedure
+FF,5,4,,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,W,0D8,JMP,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,Jump
+FF,5,5,,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,W,0DC,JMPF,,,0,0,1,0,1,r/m16,,,Mptp,,,,,,,,,Jump
+FF,5,6,,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,W,026,PUSH,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,"Push Word, Doubleword or Quadword Onto the Stack"
+FF,5,7,,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,W,026,PUSH,,,0,0,1,1,1,r/m16,,,Ev,,,,,,,,,UNDOC: Alias for PUSH (Tested on real 8088)

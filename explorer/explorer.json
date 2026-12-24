@@ -1,0 +1,87 @@
+{
+  "database": "data/index.json",
+  "title": "8088 V3 test suites",
+  "cpu": "8088",
+  "repository": "https://github.com/SingleStepTests/8088",
+  "base_url": "https://raw.githubusercontent.com/SingleStepTests/8088/main/",
+  "isa_csv": "data/8086.csv",
+  "fpu_csv": "data/x87.csv",
+  "documents": [
+    {
+      "slug": "readme",
+      "title": "8088 Test Suite Overview",
+      "description": "This is a set of 8088 CPU tests produced by Daniel Balsom using the ArduinoX86 interface and test generator.",
+      "file": "data/docs/README.md",
+      "source": "README.md"
+    },
+    {
+      "slug": "v3-readme",
+      "title": "8088 V3 Overview",
+      "description": "Choose full for the complete collection or minimal for a smaller, curated set designed to still have full flag coverage.",
+      "file": "data/docs/v3/README.md",
+      "source": "v3/README.md"
+    },
+    {
+      "slug": "v3-acid88-readme",
+      "title": "Acid88",
+      "description": "Andrew Jenner (reenigne) originally wrote Acid88 to test the timing of his cycle-accurate emulator, XTCE. The test suite exercises several\u2026",
+      "file": "data/docs/v3/acid88/README.md",
+      "source": "v3/acid88/README.md"
+    },
+    {
+      "slug": "v3-8088mph-readme",
+      "title": "8088 MPH",
+      "description": "Each file contains one MOO 1.2 test, index 0, captured and replayed on an AMD D8088-2 with ArduinoX86.",
+      "file": "data/docs/v3/8088mph/README.md",
+      "source": "v3/8088mph/README.md"
+    },
+    {
+      "slug": "docs-halt",
+      "title": "Testing HLT on the 8088",
+      "description": "The TIN cycle-accurate test suites include testing HLT (opcode F4).",
+      "file": "data/docs/docs/halt.md",
+      "source": "docs/halt.md"
+    },
+    {
+      "slug": "docs-interrupts",
+      "title": "Testing 8088 Interrupts, NMI and the Trap Flag",
+      "description": "The 8088 has two external hardware pins that can cause normal instruction flow to be interrupted:",
+      "file": "data/docs/docs/interrupts.md",
+      "source": "docs/interrupts.md"
+    },
+    {
+      "slug": "docs-undefined-flags",
+      "title": "Undefined Flags on the 8088",
+      "description": "As a quick-reference, here is the layout of the 8088's FLAGS register:",
+      "file": "data/docs/docs/undefined_flags.md",
+      "source": "docs/undefined_flags.md"
+    },
+    {
+      "slug": "docs-wait",
+      "title": "Testing WAIT on the 8088",
+      "description": "This directory contains a single test file with 5,672 tests for WAIT (9Bh).",
+      "file": "data/docs/docs/wait.md",
+      "source": "docs/wait.md"
+    },
+    {
+      "slug": "v3-full-supplemental-readme",
+      "title": "8088 V3 supplemental tests",
+      "description": "Supplemental tests to the main test suite. They are here either because they require pairs of instructions, or because they execute counts normally\u2026",
+      "file": "data/docs/v3/full/supplemental/README.md",
+      "source": "v3/full/supplemental/README.md"
+    },
+    {
+      "slug": "v3-full-undefined-readme",
+      "title": "8088 V3 Undefined Instruction Tests",
+      "description": "This suite tests undefined and reserved instruction encodings on the 8088. All 30,350 tests across 26 MOO 1.2 files were captured and verified by\u2026",
+      "file": "data/docs/v3/full/undefined/README.md",
+      "source": "v3/full/undefined/README.md"
+    },
+    {
+      "slug": "changelog",
+      "title": "Changelog",
+      "file": "data/docs/CHANGELOG.md",
+      "source": "CHANGELOG.md"
+    }
+  ]
+}

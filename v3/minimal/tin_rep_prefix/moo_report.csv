@@ -1,0 +1,11 @@
+file,test_ct,mnemonic,regs mod,total cyc,min cyc,max cyc,avg cyc,total mr,min mr,max mr,total mw,min mw,max mw,code fetches,io reads,io writes,inta,f modified,f always set,f always clr,exceptions,exc_total,intr delayed tests,nmi delayed tests,trap delayed tests
+A4.MOO.gz,96,movsb,-,10406,0,0,108.40,462,4,5,654,6,7,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+A5.MOO.gz,96,movsw,-,11030,0,0,114.90,540,4,6,732,6,8,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+A6.MOO.gz,96,cmpsb,-,10748,0,0,111.96,540,4,6,576,6,6,672,0,0,64,o.isz.pc,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+A7.MOO.gz,96,cmpsw,-,11372,0,0,118.46,696,4,8,576,6,6,672,0,0,64,o.isz.pc,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AA.MOO.gz,96,stosb,-,9860,0,0,102.71,384,4,4,654,6,7,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AB.MOO.gz,96,stosw,-,10172,0,0,105.96,384,4,4,732,6,8,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AC.MOO.gz,96,lodsb,-,10060,0,0,104.79,462,4,5,576,6,6,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AD.MOO.gz,96,lodsw,-,10372,0,0,108.04,540,4,6,576,6,6,672,0,0,64,..i.....,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AE.MOO.gz,96,scasb,-,10216,0,0,106.42,462,4,5,576,6,6,672,0,0,64,o.isz.pc,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0
+AF.MOO.gz,96,scasw,-,10528,0,0,109.67,540,4,6,576,6,6,672,0,0,64,o.isz.pc,........,..i.....,"1,2,32",96 events (100.0% of tests),0,0,0

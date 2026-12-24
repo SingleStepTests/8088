@@ -1,0 +1,132 @@
+op,form,modrm,models,ud,compat_nop,mnemonic,wait_mnemonic,operands,c0_c3,exceptions,description
+D8,mem,/0,8087 287 287xl 387,0,,FADD,,m32real,C1,IS I D O U P,Add single-precision memory value to ST(0)
+D8,mem,/1,8087 287 287xl 387,0,,FMUL,,m32real,C1,IS I D O U P,Multiply ST(0) by single-precision memory value
+D8,mem,/2,8087 287 287xl 387,0,,FCOM,,m32real,C0 C2 C3,IS I D,Compare ST(0) with single-precision memory value
+D8,mem,/3,8087 287 287xl 387,0,,FCOMP,,m32real,C0 C2 C3,IS I D,Compare ST(0) with single-precision memory value and pop
+D8,mem,/4,8087 287 287xl 387,0,,FSUB,,m32real,C1,IS I D O U P,Subtract single-precision memory value from ST(0)
+D8,mem,/5,8087 287 287xl 387,0,,FSUBR,,m32real,C1,IS I D O U P,Subtract ST(0) from single-precision memory value
+D8,mem,/6,8087 287 287xl 387,0,,FDIV,,m32real,C1,IS I D Z O U P,Divide ST(0) by single-precision memory value
+D8,mem,/7,8087 287 287xl 387,0,,FDIVR,,m32real,C1,IS I D Z O U P,Divide single-precision memory value by ST(0)
+D8,reg,C0+i,8087 287 287xl 387,0,,FADD,,"ST(0), ST(i)",C1,IS I D O U P,Add ST(i) to ST(0)
+D8,reg,C8+i,8087 287 287xl 387,0,,FMUL,,"ST(0), ST(i)",C1,IS I D O U P,Multiply ST(0) by ST(i)
+D8,reg,D0+i,8087 287 287xl 387,0,,FCOM,,ST(i),C0 C2 C3,IS I D,Compare ST(0) with ST(i)
+D8,reg,D8+i,8087 287 287xl 387,0,,FCOMP,,ST(i),C0 C2 C3,IS I D,Compare ST(0) with ST(i) and pop
+D8,reg,E0+i,8087 287 287xl 387,0,,FSUB,,"ST(0), ST(i)",C1,IS I D O U P,Subtract ST(i) from ST(0)
+D8,reg,E8+i,8087 287 287xl 387,0,,FSUBR,,"ST(0), ST(i)",C1,IS I D O U P,Subtract ST(0) from ST(i)
+D8,reg,F0+i,8087 287 287xl 387,0,,FDIV,,"ST(0), ST(i)",C1,IS I D Z O U P,Divide ST(0) by ST(i)
+D8,reg,F8+i,8087 287 287xl 387,0,,FDIVR,,"ST(0), ST(i)",C1,IS I D Z O U P,Divide ST(i) by ST(0)
+D9,mem,/0,8087 287 287xl 387,0,,FLD,,m32real,C1,IS I D,Push single-precision memory value onto FPU stack
+D9,mem,/2,8087 287 287xl 387,0,,FST,,m32real,C1,IS I O U P,Store ST(0) as single-precision value in memory
+D9,mem,/3,8087 287 287xl 387,0,,FSTP,,m32real,C1,IS I O U P,Store ST(0) as single-precision value in memory and pop
+D9,mem,/4,8087 287 287xl 387,0,,FLDENV,,m14/28byte,C0 C1 C2 C3,,Load FPU environment from memory
+D9,mem,/5,8087 287 287xl 387,0,,FLDCW,,m2byte,,,Load FPU control word from memory
+D9,mem,/6,8087 287 287xl 387,0,,FNSTENV,FSTENV,m14/28byte,,,Store FPU environment to memory (no-wait)
+D9,mem,/7,8087 287 287xl 387,0,,FNSTCW,FSTCW,m2byte,,,Store FPU control word to memory (no-wait)
+D9,reg,C0+i,8087 287 287xl 387,0,,FLD,,ST(i),C1,IS,Push copy of ST(i) onto FPU stack
+D9,reg,C8+i,8087 287 287xl 387,0,,FXCH,,ST(i),C1,IS,Exchange ST(0) and ST(i)
+D9,reg,D0,8087 287 287xl 387,0,,FNOP,,,,,No operation
+D9,reg,D8+i,287 287xl 387,1,,FSTPNCE,,ST(i),C1,IS,Undocumented alias for FSTP ST(i)
+D9,reg,E0,8087 287 287xl 387,0,,FCHS,,,,IS,Negate sign of ST(0)
+D9,reg,E1,8087 287 287xl 387,0,,FABS,,,,IS,Replace ST(0) with its absolute value
+D9,reg,E4,8087 287 287xl 387,0,,FTST,,,C0 C2 C3,IS I D,Compare ST(0) with +0.0
+D9,reg,E5,8087 287 287xl 387,0,,FXAM,,,C0 C1 C2 C3,,Examine ST(0) and set condition codes to value class
+D9,reg,E8,8087 287 287xl 387,0,,FLD1,,,C1,IS,Push +1.0 onto FPU stack
+D9,reg,E9,8087 287 287xl 387,0,,FLDL2T,,,C1,IS,Push log2(10) onto FPU stack
+D9,reg,EA,8087 287 287xl 387,0,,FLDL2E,,,C1,IS,Push log2(e) onto FPU stack
+D9,reg,EB,8087 287 287xl 387,0,,FLDPI,,,C1,IS,Push pi onto FPU stack
+D9,reg,EC,8087 287 287xl 387,0,,FLDLG2,,,C1,IS,Push log10(2) onto FPU stack
+D9,reg,ED,8087 287 287xl 387,0,,FLDLN2,,,C1,IS,Push ln(2) onto FPU stack
+D9,reg,EE,8087 287 287xl 387,0,,FLDZ,,,C1,IS,Push +0.0 onto FPU stack
+D9,reg,F0,8087 287 287xl 387,0,,F2XM1,,,C1,IS I D U P,"Compute 2^ST(0) - 1, storing result in ST(0)"
+D9,reg,F1,8087 287 287xl 387,0,,FYL2X,,,C1,IS I D Z O U P,"Compute ST(1) * log2(ST(0)), store in ST(1), and pop"
+D9,reg,F2,8087 287 287xl 387,0,,FPTAN,,,C1 C2,IS I D U P,Compute partial tangent of ST(0) and push 1.0
+D9,reg,F3,8087 287 287xl 387,0,,FPATAN,,,C1,IS I D U P,"Compute arctan(ST(1) / ST(0)), store in ST(1), and pop"
+D9,reg,F4,8087 287 287xl 387,0,,FXTRACT,,,C1,IS I D Z,Extract exponent into ST(0) and push significand
+D9,reg,F5,287xl 387,0,,FPREM1,,,C0 C1 C2 C3,IS I D U,Compute IEEE partial remainder of ST(0) / ST(1)
+D9,reg,F6,8087 287 287xl 387,0,,FDECSTP,,,C1,,Decrement FPU stack-top pointer TOP
+D9,reg,F7,8087 287 287xl 387,0,,FINCSTP,,,C1,,Increment FPU stack-top pointer TOP
+D9,reg,F8,8087 287 287xl 387,0,,FPREM,,,C0 C1 C2 C3,IS I D U,Compute partial remainder of ST(0) / ST(1)
+D9,reg,F9,8087 287 287xl 387,0,,FYL2XP1,,,C1,IS I D U P,"Compute ST(1) * log2(ST(0) + 1), store in ST(1), and pop"
+D9,reg,FA,8087 287 287xl 387,0,,FSQRT,,,C1,IS I D P,Replace ST(0) with its square root
+D9,reg,FB,287xl 387,0,,FSINCOS,,,C1 C2,IS I D U P,Compute sine and cosine of ST(0)
+D9,reg,FC,8087 287 287xl 387,0,,FRNDINT,,,C1,IS I D P,Round ST(0) to an integer using current rounding mode
+D9,reg,FD,8087 287 287xl 387,0,,FSCALE,,,C1,IS I D O U P,Scale ST(0) by 2^trunc(ST(1))
+D9,reg,FE,287xl 387,0,,FSIN,,,C1 C2,IS I D U P,Replace ST(0) with sin(ST(0))
+D9,reg,FF,287xl 387,0,,FCOS,,,C1 C2,IS I D U P,Replace ST(0) with cos(ST(0))
+DA,mem,/0,8087 287 287xl 387,0,,FIADD,,m32int,C1,IS I O U P,Add 32-bit integer memory value to ST(0)
+DA,mem,/1,8087 287 287xl 387,0,,FIMUL,,m32int,C1,IS I O U P,Multiply ST(0) by 32-bit integer memory value
+DA,mem,/2,8087 287 287xl 387,0,,FICOM,,m32int,C0 C2 C3,IS I,Compare ST(0) with 32-bit integer memory value
+DA,mem,/3,8087 287 287xl 387,0,,FICOMP,,m32int,C0 C2 C3,IS I,Compare ST(0) with 32-bit integer memory value and pop
+DA,mem,/4,8087 287 287xl 387,0,,FISUB,,m32int,C1,IS I O U P,Subtract 32-bit integer memory value from ST(0)
+DA,mem,/5,8087 287 287xl 387,0,,FISUBR,,m32int,C1,IS I O U P,Subtract ST(0) from 32-bit integer memory value
+DA,mem,/6,8087 287 287xl 387,0,,FIDIV,,m32int,C1,IS I Z O U P,Divide ST(0) by 32-bit integer memory value
+DA,mem,/7,8087 287 287xl 387,0,,FIDIVR,,m32int,C1,IS I Z O U P,Divide 32-bit integer memory value by ST(0)
+DA,reg,E9,287xl 387,0,,FUCOMPP,,,C0 C2 C3,IS I,Unordered compare ST(0) with ST(1) and pop twice
+DB,mem,/0,8087 287 287xl 387,0,,FILD,,m32int,C1,IS,Push 32-bit integer memory value onto FPU stack
+DB,mem,/2,8087 287 287xl 387,0,,FIST,,m32int,C1,IS I P,Store ST(0) as 32-bit integer in memory
+DB,mem,/3,8087 287 287xl 387,0,,FISTP,,m32int,C1,IS I P,Store ST(0) as 32-bit integer in memory and pop
+DB,mem,/5,8087 287 287xl 387,0,,FLD,,m80real,C1,IS I D,Push extended-precision (80-bit) memory value onto FPU stack
+DB,mem,/7,8087 287 287xl 387,0,,FSTP,,m80real,C1,IS,Store ST(0) as extended-precision (80-bit) value and pop
+DB,reg,E0,8087 287 287xl 387,0,287 287xl 387,FNENI,FENI,,,,Enable FPU interrupts on 8087 (no-op on 287+)
+DB,reg,E1,8087 287 287xl 387,0,287 287xl 387,FNDISI,FDISI,,,,Disable FPU interrupts on 8087 (no-op on 287+)
+DB,reg,E2,8087 287 287xl 387,0,,FNCLEX,FCLEX,,,,Clear FPU exception flags and busy status (no-wait)
+DB,reg,E3,8087 287 287xl 387,0,,FNINIT,FINIT,,,,Initialize FPU state to reset defaults (no-wait)
+DB,reg,E4,287 287xl 387,0,387,FSETPM,,,,,Set 80287 protected mode (no-op on 387+)
+DB,reg,E5,287xl,1,,FRSTPM,,,,,Undocumented alias for FRSTPM
+DB,reg,F4,287xl,0,,FRSTPM,,,,,Reset 80287XL protected mode to real mode
+DC,mem,/0,8087 287 287xl 387,0,,FADD,,m64real,C1,IS I D O U P,Add double-precision memory value to ST(0)
+DC,mem,/1,8087 287 287xl 387,0,,FMUL,,m64real,C1,IS I D O U P,Multiply ST(0) by double-precision memory value
+DC,mem,/2,8087 287 287xl 387,0,,FCOM,,m64real,C0 C2 C3,IS I D,Compare ST(0) with double-precision memory value
+DC,mem,/3,8087 287 287xl 387,0,,FCOMP,,m64real,C0 C2 C3,IS I D,Compare ST(0) with double-precision memory value and pop
+DC,mem,/4,8087 287 287xl 387,0,,FSUB,,m64real,C1,IS I D O U P,Subtract double-precision memory value from ST(0)
+DC,mem,/5,8087 287 287xl 387,0,,FSUBR,,m64real,C1,IS I D O U P,Subtract ST(0) from double-precision memory value
+DC,mem,/6,8087 287 287xl 387,0,,FDIV,,m64real,C1,IS I D Z O U P,Divide ST(0) by double-precision memory value
+DC,mem,/7,8087 287 287xl 387,0,,FDIVR,,m64real,C1,IS I D Z O U P,Divide double-precision memory value by ST(0)
+DC,reg,C0+i,8087 287 287xl 387,0,,FADD,,"ST(i), ST(0)",C1,IS I D O U P,Add ST(0) to ST(i)
+DC,reg,C8+i,8087 287 287xl 387,0,,FMUL,,"ST(i), ST(0)",C1,IS I D O U P,Multiply ST(i) by ST(0)
+DC,reg,D0+i,287 287xl 387,1,,FCOM,,ST(i),C0 C2 C3,IS I D,Undocumented alias for FCOM ST(i)
+DC,reg,D8+i,287 287xl 387,1,,FCOMP,,ST(i),C0 C2 C3,IS I D,Undocumented alias for FCOMP ST(i)
+DC,reg,E0+i,8087 287 287xl 387,0,,FSUBR,,"ST(i), ST(0)",C1,IS I D O U P,Subtract ST(i) from ST(0) and store in ST(i)
+DC,reg,E8+i,8087 287 287xl 387,0,,FSUB,,"ST(i), ST(0)",C1,IS I D O U P,Subtract ST(0) from ST(i) and store in ST(i)
+DC,reg,F0+i,8087 287 287xl 387,0,,FDIVR,,"ST(i), ST(0)",C1,IS I D Z O U P,Divide ST(0) by ST(i) and store in ST(i)
+DC,reg,F8+i,8087 287 287xl 387,0,,FDIV,,"ST(i), ST(0)",C1,IS I D Z O U P,Divide ST(i) by ST(0) and store in ST(i)
+DD,mem,/0,8087 287 287xl 387,0,,FLD,,m64real,C1,IS I D,Push double-precision memory value onto FPU stack
+DD,mem,/2,8087 287 287xl 387,0,,FST,,m64real,C1,IS I O U P,Store ST(0) as double-precision value in memory
+DD,mem,/3,8087 287 287xl 387,0,,FSTP,,m64real,C1,IS I O U P,Store ST(0) as double-precision value in memory and pop
+DD,mem,/4,8087 287 287xl 387,0,,FRSTOR,,m94/108byte,C0 C1 C2 C3,,Restore complete FPU state from memory
+DD,mem,/6,8087 287 287xl 387,0,,FNSAVE,FSAVE,m94/108byte,,,Save complete FPU state to memory and initialize (no-wait)
+DD,mem,/7,8087 287 287xl 387,0,,FNSTSW,FSTSW,m2byte,,,Store FPU status word to memory (no-wait)
+DD,reg,C0+i,8087 287 287xl 387,0,,FFREE,,ST(i),,,Mark register ST(i) as empty
+DD,reg,C8+i,287 287xl 387,1,,FXCH,,ST(i),C1,IS,Undocumented alias for FXCH ST(i)
+DD,reg,D0+i,8087 287 287xl 387,0,,FST,,ST(i),C1,IS,Copy ST(0) to ST(i)
+DD,reg,D8+i,8087 287 287xl 387,0,,FSTP,,ST(i),C1,IS,Copy ST(0) to ST(i) and pop
+DD,reg,E0+i,287xl 387,0,,FUCOM,,ST(i),C0 C2 C3,IS I,Unordered compare ST(0) with ST(i)
+DD,reg,E8+i,287xl 387,0,,FUCOMP,,ST(i),C0 C2 C3,IS I,Unordered compare ST(0) with ST(i) and pop
+DE,mem,/0,8087 287 287xl 387,0,,FIADD,,m16int,C1,IS I O U P,Add 16-bit integer memory value to ST(0)
+DE,mem,/1,8087 287 287xl 387,0,,FIMUL,,m16int,C1,IS I O U P,Multiply ST(0) by 16-bit integer memory value
+DE,mem,/2,8087 287 287xl 387,0,,FICOM,,m16int,C0 C2 C3,IS I,Compare ST(0) with 16-bit integer memory value
+DE,mem,/3,8087 287 287xl 387,0,,FICOMP,,m16int,C0 C2 C3,IS I,Compare ST(0) with 16-bit integer memory value and pop
+DE,mem,/4,8087 287 287xl 387,0,,FISUB,,m16int,C1,IS I O U P,Subtract 16-bit integer memory value from ST(0)
+DE,mem,/5,8087 287 287xl 387,0,,FISUBR,,m16int,C1,IS I O U P,Subtract ST(0) from 16-bit integer memory value
+DE,mem,/6,8087 287 287xl 387,0,,FIDIV,,m16int,C1,IS I Z O U P,Divide ST(0) by 16-bit integer memory value
+DE,mem,/7,8087 287 287xl 387,0,,FIDIVR,,m16int,C1,IS I Z O U P,Divide 16-bit integer memory value by ST(0)
+DE,reg,C0+i,8087 287 287xl 387,0,,FADDP,,"ST(i), ST(0)",C1,IS I D O U P,"Add ST(0) to ST(i), then pop"
+DE,reg,C8+i,8087 287 287xl 387,0,,FMULP,,"ST(i), ST(0)",C1,IS I D O U P,"Multiply ST(i) by ST(0), then pop"
+DE,reg,D0+i,287 287xl 387,1,,FCOMP,,ST(i),C0 C2 C3,IS I D,Undocumented alias for FCOMP ST(i)
+DE,reg,D9,8087 287 287xl 387,0,,FCOMPP,,,C0 C2 C3,IS I D,Compare ST(0) with ST(1) and pop twice
+DE,reg,E0+i,8087 287 287xl 387,0,,FSUBRP,,"ST(i), ST(0)",C1,IS I D O U P,"Subtract ST(i) from ST(0), store in ST(i), and pop"
+DE,reg,E8+i,8087 287 287xl 387,0,,FSUBP,,"ST(i), ST(0)",C1,IS I D O U P,"Subtract ST(0) from ST(i), store in ST(i), and pop"
+DE,reg,F0+i,8087 287 287xl 387,0,,FDIVRP,,"ST(i), ST(0)",C1,IS I D Z O U P,"Divide ST(0) by ST(i), store in ST(i), and pop"
+DE,reg,F8+i,8087 287 287xl 387,0,,FDIVP,,"ST(i), ST(0)",C1,IS I D Z O U P,"Divide ST(i) by ST(0), store in ST(i), and pop"
+DF,mem,/0,8087 287 287xl 387,0,,FILD,,m16int,C1,IS,Push 16-bit integer memory value onto FPU stack
+DF,mem,/2,8087 287 287xl 387,0,,FIST,,m16int,C1,IS I P,Store ST(0) as 16-bit integer in memory
+DF,mem,/3,8087 287 287xl 387,0,,FISTP,,m16int,C1,IS I P,Store ST(0) as 16-bit integer in memory and pop
+DF,mem,/4,8087 287 287xl 387,0,,FBLD,,m80bcd,C1,IS,Push 80-bit packed BCD value onto FPU stack
+DF,mem,/5,8087 287 287xl 387,0,,FILD,,m64int,C1,IS,Push 64-bit integer memory value onto FPU stack
+DF,mem,/6,8087 287 287xl 387,0,,FBSTP,,m80bcd,C1,IS I P,Store ST(0) as 80-bit packed BCD value and pop
+DF,mem,/7,8087 287 287xl 387,0,,FISTP,,m64int,C1,IS I P,Store ST(0) as 64-bit integer in memory and pop
+DF,reg,C0+i,8087 287 287xl 387,1,,FFREEP,,ST(i),,,Undocumented free ST(i) and pop stack
+DF,reg,C8+i,287 287xl 387,1,,FXCH,,ST(i),C1,IS,Undocumented alias for FXCH ST(i)
+DF,reg,D0+i,287 287xl 387,1,,FSTP,,ST(i),C1,IS,Undocumented alias for FSTP ST(i)
+DF,reg,D8+i,287 287xl 387,1,,FSTP,,ST(i),C1,IS,Undocumented alias for FSTP ST(i)
+DF,reg,E0,287 287xl 387,0,,FNSTSW,FSTSW,AX,,,Store FPU status word into AX (no-wait)

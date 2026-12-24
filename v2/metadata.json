@@ -1,6 +1,6 @@
 {
     "url": "https://github.com/SingleStepTests/8088/",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "syntax_version": 2,
     "cpu": "8088",
     "cpu_detail": "AMD D8088 8441DMA (C)1982",
@@ -908,8 +908,8 @@
                 },
                 "6": {
                     "status": "undocumented",
-                    "flags": "o..szapc",
-                    "flags-mask": 63274
+                    "flags": "........",
+                    "flags-mask": 65535
                 },
                 "7": {
                     "status": "normal",
@@ -944,8 +944,8 @@
                 },
                 "6": {
                     "status": "undocumented",
-                    "flags": "o..szapc",
-                    "flags-mask": 63274
+                    "flags": "........",
+                    "flags-mask": 65535
                 },
                 "7": {
                     "status": "normal",
@@ -957,72 +957,88 @@
         "D2": {
             "reg": {
                 "0": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487                    
                 },
                 "1": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "2": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "3": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "4": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 },
                 "5": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 },
                 "6": {
                     "status": "undocumented",
-                    "flags": "o..szapc",
-                    "flags-mask": 63274
+                    "flags": "........",
+                    "flags-mask": 65535
                 },
                 "7": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 }
             }
         },
         "D3": {
             "reg": {
                 "0": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487                    
                 },
                 "1": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "2": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "3": {
-                    "status": "normal"
+                    "status": "normal",
+                    "flags": "o.......",
+                    "flags-mask": 63487    
                 },
                 "4": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 },
                 "5": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 },
                 "6": {
                     "status": "undocumented",
-                    "flags": "o..szapc",
-                    "flags-mask": 63274
+                    "flags": "........",
+                    "flags-mask": 65535
                 },
                 "7": {
                     "status": "normal",
-                    "flags": ".....a..",
-                    "flags-mask": 65519
+                    "flags": "o....a..",
+                    "flags-mask": 63471
                 }
             }
         },

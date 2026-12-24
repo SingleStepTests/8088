@@ -1,0 +1,156 @@
+/* Marty brand foundation, v0.2.0.
+ * Palette originates in marty_dasm_web; canonical source: marty_brand/marty-brand.css.
+ * Load before application styles. Tokens are public; component classes are opt-in.
+ * SPDX-License-Identifier: MIT
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light dark;
+  --marty-brand-dark-bg: #413f46;
+  --marty-brand-dark-bg-weak: #312f36;
+  --marty-background: #f4f6f8;
+  --marty-surface: #ffffff;
+  --marty-surface-alt: #f8fafc;
+  --marty-row-stripe: color-mix(in srgb, var(--marty-surface-alt) 55%, var(--marty-surface));
+  --marty-text: #172033;
+  --marty-muted: #667085;
+  --marty-border: #d8dee8;
+  --marty-column-border: #e9edf3;
+  --marty-on-accent: #ffffff;
+  --marty-accent: #2457d6;
+  --marty-accent-soft: #e9efff;
+  --marty-accent-2: #256767;
+  --marty-accent-3: #9a6700;
+  --marty-accent-4: #287329;
+  --marty-error: #b42318;
+  --marty-warning: #9a6700;
+  --marty-success: var(--marty-accent-4);
+  --marty-icon-shadow: rgb(23 32 51 / 12%);
+  --marty-shadow-panel: 0 8px 24px -4px rgb(23 32 51 / 10%), 0 2px 6px rgb(23 32 51 / 6%);
+  --marty-subtitle: #7c3aed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --marty-background: var(--marty-brand-dark-bg-weak);
+    --marty-surface: var(--marty-brand-dark-bg);
+    --marty-surface-alt: var(--marty-brand-dark-bg-weak);
+    --marty-row-stripe: color-mix(in srgb, var(--marty-surface-alt) 35%, var(--marty-surface));
+    --marty-text: #f2eff4;
+    --marty-muted: #c0bac4;
+    --marty-border: #625e68;
+    --marty-column-border: #55515a;
+    --marty-on-accent: #312f36;
+    --marty-accent: #c9b3ec;
+    --marty-accent-soft: #514b5c;
+    --marty-accent-2: #83c0c0;
+    --marty-accent-3: #f2cc60;
+    --marty-accent-4: #b8f286;
+    --marty-error: #ffaaa3;
+    --marty-warning: #f2cc60;
+    --marty-success: var(--marty-accent-4);
+    --marty-icon-shadow: rgb(0 0 0 / 34%);
+    --marty-shadow-panel: 0 8px 24px -4px rgb(0 0 0 / 34%), 0 2px 6px rgb(0 0 0 / 20%);
+    --marty-subtitle: #c9b3ec;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --marty-background: var(--marty-brand-dark-bg-weak);
+  --marty-surface: var(--marty-brand-dark-bg);
+  --marty-surface-alt: var(--marty-brand-dark-bg-weak);
+  --marty-row-stripe: color-mix(in srgb, var(--marty-surface-alt) 35%, var(--marty-surface));
+  --marty-text: #f2eff4;
+  --marty-muted: #c0bac4;
+  --marty-border: #625e68;
+  --marty-column-border: #55515a;
+  --marty-on-accent: #312f36;
+  --marty-accent: #c9b3ec;
+  --marty-accent-soft: #514b5c;
+  --marty-accent-2: #83c0c0;
+  --marty-accent-3: #f2cc60;
+  --marty-accent-4: #b8f286;
+  --marty-error: #ffaaa3;
+  --marty-warning: #f2cc60;
+  --marty-success: var(--marty-accent-4);
+  --marty-icon-shadow: rgb(0 0 0 / 34%);
+  --marty-shadow-panel: 0 8px 24px -4px rgb(0 0 0 / 34%), 0 2px 6px rgb(0 0 0 / 20%);
+  --marty-subtitle: #c9b3ec;
+}
+
+:root {
+  --marty-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --marty-font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --marty-radius-control: 4px;
+  --marty-radius-panel: 8px;
+  --marty-focus-width: 2px;
+  --marty-focus-offset: 3px;
+  --marty-motion-fast: 60ms;
+}
+[data-theme="light"] { color-scheme: light; }
+
+/* Optional primitives; applications opt in by class, with no global reset. */
+:where(.marty-app) {
+  background: var(--marty-background);
+  color: var(--marty-text);
+  font-family: var(--marty-font-sans);
+}
+:where(.marty-panel) {
+  background: var(--marty-surface);
+  color: var(--marty-text);
+  border: 1px solid var(--marty-border);
+  border-radius: var(--marty-radius-panel);
+}
+:where(.marty-panel--elevated) {
+  box-shadow: var(--marty-shadow-panel);
+}
+:where(.marty-muted) { color: var(--marty-muted); }
+:where(.marty-mono) { font-family: var(--marty-font-mono); }
+:where(.marty-link) { color: var(--marty-accent); }
+:where(.marty-link):hover { text-decoration: underline; }
+:where(.marty-button, .marty-input, .marty-select) {
+  box-sizing: border-box;
+  font: inherit;
+  border: 1px solid var(--marty-border);
+  border-radius: var(--marty-radius-control);
+  padding: .55rem .75rem;
+}
+:where(.marty-button) {
+  background: var(--marty-surface);
+  color: var(--marty-text);
+  cursor: pointer;
+  transition: background-color var(--marty-motion-fast) ease,
+              border-color var(--marty-motion-fast) ease,
+              color var(--marty-motion-fast) ease;
+}
+:where(.marty-button:hover, .marty-button:active):not(:disabled) {
+  background: var(--marty-accent-soft);
+  border-color: var(--marty-accent);
+  color: var(--marty-accent);
+}
+:where(.marty-button--primary) {
+  background: var(--marty-accent);
+  border-color: var(--marty-accent);
+  color: var(--marty-on-accent);
+}
+:where(.marty-button:disabled, .marty-input:disabled, .marty-select:disabled) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+:where(.marty-input, .marty-select) {
+  background: var(--marty-surface-alt);
+  color: var(--marty-text);
+}
+:where(.marty-input)::placeholder { color: var(--marty-muted); }
+:where(.marty-button, .marty-input, .marty-select, .marty-link):focus-visible {
+  outline: var(--marty-focus-width) solid var(--marty-accent);
+  outline-offset: var(--marty-focus-offset);
+}
+:where(.marty-pixel-icon) {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px var(--marty-icon-shadow));
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.marty-button) { transition: none; }
+}

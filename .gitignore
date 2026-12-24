@@ -6,3 +6,4 @@ validated/
 tools/test
 v2_binary/*.MOO
 v2_binary/*/*.MOO
+/v3.zip

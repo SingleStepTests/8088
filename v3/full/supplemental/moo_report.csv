@@ -1,0 +1,18 @@
+file,test_ct,mnemonic,regs mod,total cyc,min cyc,max cyc,avg cyc,total mr,min mr,max mr,total mw,min mw,max mw,code fetches,io reads,io writes,inta,f modified,f always set,f always clr,exceptions,exc_total,intr delayed tests,nmi delayed tests,trap delayed tests
+2F.MOO.gz,4096,das,AX,49152,7,17,12.00,0,0,0,0,0,0,14336,0,0,0,o..szapc,........,........,-,0 events (0.0% of tests),0,0,0
+D2.0.MOO.gz,144,rol,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D2.1.MOO.gz,144,ror,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D2.2.MOO.gz,144,rcl,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D2.3.MOO.gz,144,rcr,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D2.4.MOO.gz,144,shl,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o..szapc,....z.p.,o..s.a.c,-,0 events (0.0% of tests),0,0,0
+D2.5.MOO.gz,144,shr,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o..szapc,....z.p.,o..s.a.c,-,0 events (0.0% of tests),0,0,0
+D2.6.MOO.gz,144,setmoc,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o..szapc,...s..p.,o...za.c,-,0 events (0.0% of tests),0,0,0
+D2.7.MOO.gz,144,sar,BX,89568,264,1060,622.00,96,0,1,96,0,1,768,0,0,0,o..szapc,......p.,o....a..,-,0 events (0.0% of tests),0,0,0
+D3.0.MOO.gz,144,rol,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D3.1.MOO.gz,144,ror,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D3.2.MOO.gz,144,rcl,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D3.3.MOO.gz,144,rcr,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o......c,........,........,-,0 events (0.0% of tests),0,0,0
+D3.4.MOO.gz,144,shl,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o..szapc,....z.p.,o..s.a.c,-,0 events (0.0% of tests),0,0,0
+D3.5.MOO.gz,144,shr,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o..szapc,....z.p.,o..s.a.c,-,0 events (0.0% of tests),0,0,0
+D3.6.MOO.gz,144,setmoc,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o..szapc,...s..p.,o...za.c,-,0 events (0.0% of tests),0,0,0
+D3.7.MOO.gz,144,sar,BX,90336,264,1068,627.33,192,0,2,192,0,2,768,0,0,0,o..szapc,......p.,o....a..,-,0 events (0.0% of tests),0,0,0
